@@ -1,5 +1,5 @@
 /* =========================================================
-   NEATEN — ASSISTANT
+   GLEAM TEAM — ASSISTANT
    A discreet, AI-powered helper available on every page.
    Replies come from assistant.php (the API key stays on the
    server). If the service is unavailable, verified answers
@@ -10,7 +10,11 @@
 (function () {
     "use strict";
 
-    var ENDPOINT = "assistant.php";
+    // Resolve the endpoint and reply links from the site root, so the
+    // assistant works on nested pages such as /locations/manchester/.
+    var SCRIPT = document.currentScript;
+    var SITE_ROOT = SCRIPT && SCRIPT.src ? new URL("../", SCRIPT.src).href : new URL("/", window.location.href).href;
+    var ENDPOINT = SITE_ROOT + "assistant.php";
     var STORAGE_KEY = "neaten-assistant";
     var MAX_CHARS = 600;
     var TIMEOUT_MS = 50000;
@@ -19,24 +23,24 @@
     var SUGGESTIONS = [
         {
             q: "What cleaning services do you offer?",
-            a: "We offer six services in two collections.\n\n- **Neaten Home:** Regular Domestic Cleaning, Deep Cleaning and Move-In & Move-Out Cleaning\n- **Neaten Work:** Office Cleaning, Communal Area Cleaning and Scheduled Commercial Cleaning\n\nYou can [explore all our services](services.html) to find the right fit."
+            a: "We’ll offer seven services in three collections.\n\n- **Gleam Home:** Regular Domestic Cleaning, Deep Cleaning and Move-In & Move-Out Cleaning\n- **Gleam Work:** Office Cleaning, Communal Area Cleaning and Scheduled Commercial Cleaning\n- **Gleam Stay:** [Airbnb & Short-Term Rental Cleaning](services/airbnb-cleaning/)\n\nYou can [explore all our services](services.html) to find the right fit."
         },
         {
             q: "Do you cover my area?",
-            a: "We’re based in Manchester, and Greater Manchester forms part of our intended service area. To confirm coverage for your location, [send an enquiry](appointment.html) with your postcode or [ask the team](contact.html)."
+            a: "We’re based in Manchester and growing across Greater Manchester. You can check your postcode on our [Areas we cover](locations/) page, or [join the waiting list](waiting-list.html) with your postcode and we’ll let you know whether we can help."
         },
         {
             q: "How can I book a clean?",
-            a: "Booking starts with a short [enquiry form](appointment.html). We’ll be in touch to understand your requirements, confirm availability and agree the price before any cleaning begins. There’s no commitment to book until you’re happy."
+            a: "We’re preparing to launch, so bookings aren’t open just yet. [Join the waiting list](waiting-list.html) and we’ll email you as soon as they are. It’s free, with no commitment."
         },
         {
-            q: "How can I contact the team?",
-            a: "The best way to reach us is the message form on our [contact page](contact.html). If you’d like to arrange a clean, the [booking enquiry form](appointment.html) is the quickest route."
+            q: "When will bookings open?",
+            a: "We haven’t set a date to share yet. [Join the waiting list](waiting-list.html) to be among the first to hear when bookings become available. Our [FAQ](faq.html) may answer other questions in the meantime."
         }
     ];
 
-    var FALLBACK = "I’m having trouble answering just now. In the meantime, you can [explore our services](services.html), read the [FAQ](faq.html), [book a clean](appointment.html) or [send the team a message](contact.html).";
-    var RATE_LIMITED = "You’ve sent quite a few messages in a short time. Please try again in a minute, or [send the team a message](contact.html) directly.";
+    var FALLBACK = "I’m having trouble answering just now. In the meantime, you can [explore our services](services.html), read the [FAQ](faq.html) or [join the waiting list](waiting-list.html).";
+    var RATE_LIMITED = "You’ve sent quite a few messages in a short time. Please try again in a minute, or read our [FAQ](faq.html) in the meantime.";
     var TOO_LONG = "That message is a little long for me. Could you shorten it to a sentence or two?";
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -61,20 +65,20 @@
     var root = document.createElement("div");
     root.className = "nt-assist";
     root.innerHTML =
-        '<button class="nt-launcher" type="button" aria-expanded="false" aria-controls="nt-panel" aria-label="Open Neaten Assistant">' +
+        '<button class="nt-launcher" type="button" aria-expanded="false" aria-controls="nt-panel" aria-label="Open Gleam Team Assistant">' +
             ICONS.spark("nt-launcher__spark") + ICONS.spark("nt-launcher__twinkle") + ICONS.close("nt-launcher__close") +
         "</button>" +
         '<section class="nt-panel" id="nt-panel" role="dialog" aria-labelledby="nt-title" aria-describedby="nt-desc">' +
             '<header class="nt-panel__head">' +
                 '<span class="nt-mark" aria-hidden="true">' + ICONS.spark("") + "</span>" +
-                '<div class="nt-panel__title" tabindex="-1"><h2 id="nt-title">Neaten Assistant</h2><p>Here to help</p></div>' +
+                '<div class="nt-panel__title" tabindex="-1"><h2 id="nt-title">Gleam Team Assistant</h2><p>Here to help</p></div>' +
                 '<button class="nt-icon-btn" type="button" data-restart hidden aria-label="Start a new conversation" title="Start again">' + ICONS.restart("") + "</button>" +
-                '<button class="nt-icon-btn" type="button" data-close aria-label="Close Neaten Assistant">' + ICONS.close("") + "</button>" +
+                '<button class="nt-icon-btn" type="button" data-close aria-label="Close Gleam Team Assistant">' + ICONS.close("") + "</button>" +
             "</header>" +
             '<div class="nt-panel__body">' +
                 '<div class="nt-welcome">' +
                     '<h3 class="nt-welcome__title">A little help, <em>when you need it.</em></h3>' +
-                    '<p id="nt-desc">I’m Neaten’s virtual assistant. I can help you explore our services, find useful information or point you towards booking a clean.</p>' +
+                    '<p id="nt-desc">I’m Gleam Team’s virtual assistant. I can help you explore our services, find useful information or point you towards our waiting list.</p>' +
                 "</div>" +
                 '<div class="nt-log" role="log" aria-live="polite" aria-label="Conversation"></div>' +
                 '<div class="nt-suggest" role="group" aria-labelledby="nt-suggest-label">' +
@@ -83,11 +87,11 @@
             "</div>" +
             '<form class="nt-composer" novalidate>' +
                 '<div class="nt-field">' +
-                    '<label class="sr-only" for="nt-input">Ask Neaten Assistant a question</label>' +
+                    '<label class="sr-only" for="nt-input">Ask Gleam Team Assistant a question</label>' +
                     '<textarea id="nt-input" rows="1" maxlength="' + MAX_CHARS + '" placeholder="Ask us anything..." autocomplete="off" enterkeyhint="send"></textarea>' +
                     '<button class="nt-send" type="submit" aria-label="Send message" aria-disabled="true">' + ICONS.send("") + "</button>" +
                 "</div>" +
-                '<p class="nt-note">AI assistant · please don’t share personal or payment details. <a href="privacy-policy.html#assistant">Privacy</a></p>' +
+                '<p class="nt-note">AI assistant · please don’t share personal or payment details. <a href="' + SITE_ROOT + 'privacy-policy.html#assistant">Privacy</a></p>' +
             "</form>" +
         "</section>";
 
@@ -148,7 +152,8 @@
     }
 
     /* Rendering ---------------------------------------------- */
-    var SAFE_LINK = /^[a-z0-9-]+\.html(?:[?#][^\s"'<>]*)?$/i;
+    // Internal pages only: page.html, or folder pages such as locations/manchester/
+    var SAFE_LINK = /^(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+\.html|[a-z0-9-]+\/)(?:[?#][^\s"'<>]*)?$/i;
 
     // Renders **bold** and [label](page.html) without using innerHTML.
     function inline(parent, text) {
@@ -163,7 +168,7 @@
                 parent.appendChild(strong);
             } else if (SAFE_LINK.test(match[3])) {
                 var a = document.createElement("a");
-                a.href = match[3];
+                a.href = new URL(match[3], SITE_ROOT).href;
                 a.textContent = match[2];
                 parent.appendChild(a);
             } else {
@@ -227,7 +232,7 @@
         if (on && !typing) {
             typing = document.createElement("div");
             typing.className = "nt-typing";
-            typing.innerHTML = '<span class="sr-only">Neaten Assistant is typing</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+            typing.innerHTML = '<span class="sr-only">Gleam Team Assistant is typing</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
             log.appendChild(typing);
             scrollToEnd();
         } else if (!on && typing) {
@@ -381,7 +386,7 @@
         if (open === isOpen) return;
         isOpen = open;
         launcher.setAttribute("aria-expanded", String(open));
-        launcher.setAttribute("aria-label", open ? "Close Neaten Assistant" : "Open Neaten Assistant");
+        launcher.setAttribute("aria-label", open ? "Close Gleam Team Assistant" : "Open Gleam Team Assistant");
         panel.classList.toggle("is-open", open);
         panel.inert = !open;
         document.documentElement.classList.toggle("nt-assist-open", open);

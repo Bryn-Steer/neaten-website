@@ -1,0 +1,9 @@
+# Gleam Team — https://neatenclean.com
+User-agent: *
+Disallow: /assistant/
+Disallow: /tools/
+Disallow: /data/
+Disallow: /waitlist/
+Disallow: /archive/
+
+Sitemap: https://neatenclean.com/sitemap.xml

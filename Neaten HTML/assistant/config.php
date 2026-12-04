@@ -1,5 +1,5 @@
 <?php
-// Neaten Assistant settings.
+// Gleam Team Assistant settings.
 // Secrets are never written here: they come from environment variables, or
 // from assistant/secrets.php (not committed, and blocked from the web).
 

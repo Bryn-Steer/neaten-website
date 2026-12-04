@@ -1,0 +1,37 @@
+# =========================================================
+# NEATEN — Apache settings (search and housekeeping)
+# Every block is guarded, so a host without a module simply
+# skips it rather than failing.
+# =========================================================
+
+# Build tooling and source data are not part of the website.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(tools|data|waitlist|archive)(/|$) - [F,L]
+
+    # The old template's locations page is replaced by Areas We Cover.
+    RewriteRule ^locations\.html$ /locations/ [R=301,L]
+
+    # While Gleam Team prepares to launch, booking enquiries and the contact
+    # form are replaced by the waiting list (originals in archive/). Query
+    # strings such as ?service=… are carried across.
+    RewriteRule ^(appointment|contact)\.html$ /waiting-list.html [R=301,L]
+</IfModule>
+
+# Leftover pages from the original theme (car detailing, shop,
+# demo homepages and unconverted pages). They are not linked
+# from the site; keep them out of search results until they
+# are deleted.
+<IfModule mod_headers.c>
+    <FilesMatch "^(homepage-[0-9]+|car-listing|car-single|shop|shop-product-single|gallery|gallery-carousel|gallery-slider|team|services-2|services-3|service-single|blog-single)\.html$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
+</IfModule>
+
+# Folder pages such as /locations/manchester/ serve index.html.
+DirectoryIndex index.html index.php
+
+# Stored data is never served, wherever it ends up.
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|db)$">
+    Require all denied
+</FilesMatch>

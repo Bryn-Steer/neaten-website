@@ -75,7 +75,8 @@ final class Knowledge
 
     private static function isInternal(string $url): bool
     {
-        return (bool) preg_match('/^[a-z0-9-]+\.html(?:[?#][^\s]*)?$/i', $url);
+        // page.html, or a folder page such as locations/manchester/
+        return (bool) preg_match('#^(?:[a-z0-9-]+/)*(?:[a-z0-9-]+\.html|[a-z0-9-]+/)(?:[?\#][^\s]*)?$#i', $url);
     }
 
     private static function basePage(string $url): string

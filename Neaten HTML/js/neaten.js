@@ -1,5 +1,5 @@
 /* =========================================================
-   NEATEN — SITE INTERACTIONS
+   GLEAM TEAM — SITE INTERACTIONS
    Navigation, reveals, services index, FAQ, forms.
    No dependencies.
    ========================================================= */
@@ -315,7 +315,7 @@
     if (bookingForm && window.URLSearchParams) {
         var params = new URLSearchParams(window.location.search);
 
-        ["service", "property_type"].forEach(function (name) {
+        ["service", "property_type", "frequency"].forEach(function (name) {
             var value = params.get(name);
             var select = bookingForm.elements[name];
             if (!value || !select) return;
@@ -327,6 +327,11 @@
                 return false;
             });
         });
+
+        var postcode = params.get("postcode");
+        if (postcode && bookingForm.elements.postcode && !bookingForm.elements.postcode.value) {
+            bookingForm.elements.postcode.value = postcode.slice(0, 10).toUpperCase();
+        }
 
         var plan = params.get("plan");
         var message = bookingForm.elements.message;

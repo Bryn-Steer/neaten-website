@@ -1,5 +1,5 @@
 <?php
-// Neaten Assistant endpoint
+// Gleam Team Assistant endpoint
 // Receives a short conversation from the on-site assistant and returns a reply.
 // The API key stays on the server; see assistant/README.md for setup.
 
@@ -23,7 +23,7 @@ function send_json(int $status, array $body): never
 
 $autoload = __DIR__ . '/assistant/vendor/autoload.php';
 if (!is_file($autoload)) {
-    error_log('Neaten Assistant: dependencies are not installed. Run "composer install" in assistant/.');
+    error_log('Gleam Team Assistant: dependencies are not installed. Run "composer install" in assistant/.');
     send_json(503, ['error' => 'unavailable']);
 }
 require $autoload;
@@ -78,13 +78,13 @@ try {
     send_json(200, ['reply' => $reply]);
 } catch (AssistantError $e) {
     if ($e->httpStatus >= 500) {
-        error_log('Neaten Assistant: ' . $e->getMessage());
+        error_log('Gleam Team Assistant: ' . $e->getMessage());
     }
     if ($e->retryAfter > 0) {
         header('Retry-After: ' . $e->retryAfter);
     }
     send_json($e->httpStatus, ['error' => $e->publicCode]);
 } catch (\Throwable $e) {
-    error_log('Neaten Assistant: unexpected ' . get_class($e) . ': ' . $e->getMessage());
+    error_log('Gleam Team Assistant: unexpected ' . get_class($e) . ': ' . $e->getMessage());
     send_json(503, ['error' => 'unavailable']);
 }

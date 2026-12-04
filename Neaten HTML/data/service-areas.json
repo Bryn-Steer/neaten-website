@@ -1,0 +1,292 @@
+{
+    "_readme": [
+        "GLEAM TEAM — SERVICE AREAS. The single source of truth for where Gleam Team works.",
+        "After editing, run:  node tools/build.mjs   (from the 'Gleam Team HTML' folder).",
+        "That regenerates the location pages, the Areas We Cover page, the homepage map,",
+        "the footer area links, the postcode checker data, areaServed schema and sitemap.xml.",
+        "",
+        "status: 'confirmed' = Gleam Team works here. Shown as covered, linked, indexed and listed in the sitemap.",
+        "        'pending'   = proposed only. Shown as 'ask us', never linked, never indexed.",
+        "A place inherits its borough's status unless it sets its own.",
+        "page: a borough with a 'page' block gets a location page at /locations/<slug>/.",
+        "      It is only published (indexed, linked, in the sitemap) once the borough is confirmed.",
+        "previewPendingPages: true builds pending pages as noindex drafts with a review banner,",
+        "      so their copy can be checked. Set to false before going live to remove them."
+    ],
+    "siteUrl": "https://neatenclean.com",
+    "previewPendingPages": true,
+    "labels": {
+        "confirmed": "Covered",
+        "pending": "To be confirmed"
+    },
+    "homepage": {
+        "eyebrow": "Areas we cover",
+        "titleLines": ["A Better Feeling,", "Across Greater Manchester."],
+        "lead": "From city-centre apartments to family homes and commercial spaces, Gleam Team provides professional cleaning services across Manchester and the surrounding areas.",
+        "note": "Check your postcode, or add it when you join the waiting list. We'll always confirm coverage before anything is booked."
+    },
+    "boroughs": [
+        {
+            "slug": "manchester",
+            "name": "Manchester",
+            "schemaType": "City",
+            "status": "confirmed",
+            "postcodes": ["M8", "M9", "M11", "M12", "M13", "M14", "M15", "M18", "M19", "M22", "M23", "M40"],
+            "places": [
+                { "name": "Manchester City Centre", "short": "City Centre", "lat": 53.4794, "lng": -2.2453, "postcodes": ["M1", "M2", "M3", "M4"], "note": "Apartments, offices and serviced lets around Ancoats, the Northern Quarter, Spinningfields and Deansgate." },
+                { "name": "Didsbury", "lat": 53.4166, "lng": -2.2310, "postcodes": ["M20"], "note": "Victorian and Edwardian family homes, period conversions and flats close to the village." },
+                { "name": "Chorlton", "lat": 53.4420, "lng": -2.2770, "postcodes": ["M21"], "note": "Terraced and semi-detached homes and flats close to Beech Road and the high street." }
+            ],
+            "page": {
+                "metaTitle": "Cleaners in Manchester | City Centre to Didsbury | Gleam Team",
+                "metaDescription": "Domestic, commercial and Airbnb cleaning in Manchester, from city-centre apartments to family homes in Didsbury and Chorlton. Requirements and price agreed before we begin.",
+                "eyebrow": "Cleaning services · Manchester",
+                "h1": ["Cleaning services", "in Manchester."],
+                "intro": "Manchester is home to Gleam Team. From apartments above the Northern Quarter to Victorian terraces in Chorlton and family homes in Didsbury, we're preparing to care for homes, workplaces and short-term lets across the city, with your requirements, availability and price agreed before any cleaning begins.",
+                "image": { "src": "hero-living", "alt": "A calm, well-kept living room with a soft white sofa against a deep purple wall" },
+                "propertyTypes": [
+                    "City-centre apartments and penthouses",
+                    "Victorian and Edwardian terraces and semis",
+                    "Larger family homes",
+                    "Offices and studios",
+                    "Communal areas in apartment buildings",
+                    "Airbnb and serviced apartments"
+                ],
+                "notes": {
+                    "title": "Cleaning in the city, *practically.*",
+                    "paragraphs": [
+                        "City-centre buildings often come with concierge desks, key fobs, loading bays and very little parking. When bookings open, tell us how access works for your building (who holds the keys, where we can park or unload, and any building rules) and we'll plan the clean around it.",
+                        "Further out, in Didsbury and Chorlton, homes tend to be older and larger, with period features that deserve a careful hand. A deep clean is often a sensible first step before settling into a weekly or fortnightly routine."
+                    ]
+                },
+                "faqs": [
+                    { "q": "Do you clean apartments in Manchester city centre?", "a": "Yes. City-centre apartments are one of the property types we clean, whether you live there, let the apartment to guests or manage the building's communal areas. When bookings open, let us know about concierge, fob or parking arrangements so we can plan around them." },
+                    { "q": "Can I arrange regular cleaning in Didsbury or Chorlton?", "a": "Yes. Regular domestic cleaning can be weekly or fortnightly. Tell us about your home and the routine you have in mind, and we'll confirm availability and price before the first visit." },
+                    { "q": "Do you offer office cleaning in Manchester?", "a": "Yes. Office cleaning and scheduled commercial cleaning will be available for Manchester workplaces, built around agreed requirements. Join the waiting list and we'll be in touch when bookings open to talk through the size of your space and the times that suit you." },
+                    { "q": "Can you clean my Manchester Airbnb between guests?", "a": "Yes. Airbnb and short-term rental cleaning will be available in Manchester. Join the waiting list and, when bookings open, we'll talk through your property, how your bookings usually run and what a changeover clean would involve." }
+                ]
+            }
+        },
+        {
+            "slug": "salford",
+            "name": "Salford",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": ["M38", "M44"],
+            "places": [
+                { "name": "Salford", "short": "Salford", "lat": 53.4875, "lng": -2.2901, "postcodes": ["M5", "M6", "M7"], "note": "Apartments and terraced homes close to the centre, from Ordsall to Pendleton and Broughton." },
+                { "name": "MediaCity and Salford Quays", "short": "MediaCity", "lat": 53.4721, "lng": -2.2977, "postcodes": ["M50"], "note": "Waterside apartments, serviced lets and offices around the quays." },
+                { "name": "Eccles", "lat": 53.4836, "lng": -2.3343, "postcodes": ["M30"], "note": "Terraced and semi-detached homes close to the town centre and Monton." },
+                { "name": "Swinton", "lat": 53.5122, "lng": -2.3412, "postcodes": ["M27"], "note": "Family homes and flats around the town centre and Pendlebury." },
+                { "name": "Worsley", "lat": 53.5009, "lng": -2.3801, "postcodes": ["M28"], "note": "Larger family homes near Worsley village and the Bridgewater Canal, alongside Walkden." }
+            ],
+            "page": {
+                "metaTitle": "Cleaning in Salford | MediaCity, Eccles & Worsley | Gleam Team",
+                "metaDescription": "Cleaning across Salford: apartments at MediaCity and Salford Quays, family homes in Eccles, Swinton and Worsley, offices and short-term lets. Price agreed before we begin.",
+                "eyebrow": "Cleaning services · Salford",
+                "h1": ["Cleaning in Salford,", "from the Quays to Worsley."],
+                "intro": "Salford changes character quickly, from the waterside apartments of MediaCity and Salford Quays to the terraced streets of Eccles and the family homes around Worsley. Gleam Team is preparing to offer domestic, commercial and short-term rental cleaning across the city, each clean shaped around the property in front of us.",
+                "image": { "src": "glass-squeegee", "alt": "A glass panel being cleaned with a squeegee" },
+                "propertyTypes": [
+                    "Waterside and city-fringe apartments",
+                    "Serviced apartments and short-term lets",
+                    "Terraced and semi-detached homes",
+                    "Larger detached family homes",
+                    "Offices and studios",
+                    "Communal areas in residential blocks"
+                ],
+                "notes": {
+                    "title": "Around the Quays, *and beyond.*",
+                    "paragraphs": [
+                        "Many apartment buildings around Salford Quays and MediaCity have concierge or managed access, and some apartments are let to guests on a short-term basis. Hosts can use our Airbnb cleaning, and building managers our communal area cleaning. Just tell us how access and parking work.",
+                        "Towards Eccles, Swinton and Worsley you're more likely to find family houses, where a weekly or fortnightly routine, perhaps after an initial deep clean, keeps things comfortable."
+                    ]
+                },
+                "faqs": [
+                    { "q": "Do you clean apartments at MediaCity and Salford Quays?", "a": "Yes. Apartments around the quays suit regular domestic cleaning, and changeover cleaning if the apartment is let to guests. Let us know about concierge, fob and parking arrangements so we can plan the visit." },
+                    { "q": "Can you clean the communal areas of a Salford apartment block?", "a": "Yes. Communal area cleaning covers entrances, hallways, stairwells and other shared spaces. Building owners and managing agents can join the waiting list, and we'll be in touch when bookings open to discuss the building and the routine they have in mind." },
+                    { "q": "Will you clean a flat in Salford before I move in?", "a": "Yes. Move-in and move-out cleaning is designed for exactly that. When bookings open, tell us your move date and the size of the property, and we'll confirm availability and price before anything is booked." }
+                ]
+            }
+        },
+        {
+            "slug": "trafford",
+            "name": "Trafford",
+            "schemaType": "AdministrativeArea",
+            "status": "pending",
+            "postcodes": ["M17", "M32"],
+            "places": [
+                { "name": "Altrincham", "lat": 53.3871, "lng": -2.3490, "postcodes": ["WA14", "WA15"], "note": "Period and modern family homes, town-centre apartments and offices near the market quarter." },
+                { "name": "Sale", "lat": 53.4250, "lng": -2.3220, "postcodes": ["M33"], "note": "Family homes, newer apartments and offices close to the Metrolink and Sale Water Park." },
+                { "name": "Urmston", "lat": 53.4487, "lng": -2.3540, "postcodes": ["M41"], "note": "Semi-detached and terraced homes and flats around the town centre and Flixton." }
+            ],
+            "page": {
+                "metaTitle": "Cleaning in Trafford | Sale, Altrincham & Urmston | Gleam Team",
+                "metaDescription": "Thoughtful home and office cleaning across Trafford, including Altrincham, Sale and Urmston. Regular, deep, move-in and move-out cleaning, agreed before we begin.",
+                "eyebrow": "Cleaning services · Trafford",
+                "h1": ["Cleaning services", "across Trafford."],
+                "intro": "Across Trafford, from Altrincham's market-town streets to the suburbs of Sale and Urmston, homes and workplaces each ask for something a little different. Gleam Team is preparing to offer thoughtful domestic and commercial cleaning here, with requirements, availability and price agreed before we begin.",
+                "image": { "src": "sofa", "alt": "A light grey sofa being carefully vacuumed" },
+                "propertyTypes": [
+                    "Family homes with several bedrooms and bathrooms",
+                    "Period properties",
+                    "Town-centre apartments",
+                    "Offices and professional premises",
+                    "Communal areas in residential developments",
+                    "Rental homes between tenants"
+                ],
+                "notes": {
+                    "title": "Homes with room *to breathe.*",
+                    "paragraphs": [
+                        "Trafford's suburbs are largely made up of family houses. A weekly or fortnightly routine suits busy households well, and a deep clean is a good place to start if it's been a while.",
+                        "For landlords and letting agents, move-in and move-out cleaning helps a property look its best between tenants, and offices in Altrincham and Sale can arrange office or scheduled commercial cleaning to an agreed specification."
+                    ]
+                },
+                "faqs": [
+                    { "q": "Do you offer regular house cleaning in Sale and Altrincham?", "a": "Yes. Regular domestic cleaning can be weekly or fortnightly. Tell us about your home and the routine you'd like, and we'll confirm availability and price before the first visit." },
+                    { "q": "Can you clean a rental property in Trafford between tenants?", "a": "Yes. Move-in and move-out cleaning prepares a property to hand over or move into. When bookings open, tell us the size of the property and the key dates." },
+                    { "q": "Do you clean offices in Altrincham?", "a": "Yes. Office cleaning and scheduled commercial cleaning will be available for workplaces in Altrincham and across Trafford, built around agreed requirements and the times that suit your business." }
+                ]
+            }
+        },
+        {
+            "slug": "stockport",
+            "name": "Stockport",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": [],
+            "places": [
+                { "name": "Stockport", "lat": 53.4106, "lng": -2.1575, "postcodes": ["SK1", "SK2", "SK3", "SK4", "SK5", "SK6", "SK7", "SK8"], "note": "The town centre and the residential areas around it." }
+            ],
+            "page": {
+                "metaTitle": "Stockport Cleaning Services | Homes, Offices & Lets | Gleam Team",
+                "metaDescription": "Domestic, commercial and short-term rental cleaning in Stockport, from town-centre apartments to established family homes. Requirements and price agreed before any cleaning.",
+                "eyebrow": "Cleaning services · Stockport",
+                "h1": ["Cleaning services", "in Stockport."],
+                "intro": "Stockport pairs a historic town centre with a wide spread of residential neighbourhoods, from new apartments near the regenerated centre to established family homes in the surrounding suburbs. Gleam Team brings the same considered approach to each, whether that's a weekly routine, a one-off deep clean or a workplace on a schedule.",
+                "image": { "src": "basin-mint", "alt": "A mint-gloved hand wiping a white basin and chrome tap with a soft green cloth" },
+                "propertyTypes": [
+                    "Town-centre apartments",
+                    "Semi-detached and detached family homes",
+                    "Terraced homes",
+                    "Offices and business premises",
+                    "Communal areas in residential buildings",
+                    "Short-term lets"
+                ],
+                "notes": {
+                    "title": "Built around *your week.*",
+                    "paragraphs": [
+                        "With the M60 and the railway running through it, Stockport is home to plenty of people who commute and plenty of businesses that keep regular hours. Regular domestic cleaning can be arranged around the days that suit your household, and workplaces can agree a cleaning schedule around their opening times.",
+                        "If you're preparing a property to sell, let or move into, move-in and move-out cleaning gives it a clean, well-presented start."
+                    ]
+                },
+                "faqs": [
+                    { "q": "Do you clean homes across Stockport?", "a": "We're preparing to clean homes in Stockport and the surrounding SK postcodes. Postcode districts don't always follow borough lines, so add your postcode when you join the waiting list and we'll confirm before anything is booked." },
+                    { "q": "Can you clean my Stockport office outside working hours?", "a": "When bookings open, tell us the times that suit your business. Scheduling and availability are agreed with you before any cleaning begins." },
+                    { "q": "Do you offer one-off deep cleans in Stockport?", "a": "Yes. Deep cleaning will be available as a one-off visit, or as a fresh start before a regular routine begins." }
+                ]
+            }
+        },
+        {
+            "slug": "bolton",
+            "name": "Bolton",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": [],
+            "places": [
+                { "name": "Bolton", "lat": 53.5769, "lng": -2.4282, "postcodes": ["BL1", "BL2", "BL3", "BL4", "BL5", "BL6", "BL7"], "note": "The town centre, surrounding neighbourhoods and nearby towns such as Farnworth, Horwich and Westhoughton." }
+            ],
+            "page": {
+                "metaTitle": "Cleaning Services in Bolton | Domestic & Commercial | Gleam Team",
+                "metaDescription": "Home, office and communal area cleaning in Bolton, from traditional terraces to larger family homes and town-centre workplaces. Requirements and price agreed first.",
+                "eyebrow": "Cleaning services · Bolton",
+                "h1": ["Cleaning services", "in Bolton."],
+                "intro": "Bolton is a large and varied borough: a busy town centre ringed by terraced streets, suburban estates and villages reaching towards the West Pennine Moors. Gleam Team is preparing to offer thoughtful domestic and commercial cleaning here, shaped around the home or workplace in front of us.",
+                "image": { "src": "floor", "alt": "Warm wooden flooring in a bright, empty room" },
+                "propertyTypes": [
+                    "Traditional terraced homes",
+                    "Semi-detached and detached family homes",
+                    "Apartments",
+                    "Offices and workplaces",
+                    "Communal areas in residential buildings",
+                    "Rental properties between tenants"
+                ],
+                "notes": {
+                    "title": "Character homes, *cared for.*",
+                    "paragraphs": [
+                        "Many of Bolton's homes are traditional terraces: compact, full of character and easy to keep on top of with a regular routine. Further out, larger family homes often benefit from a deep clean first, then a weekly or fortnightly visit.",
+                        "For businesses in and around the town centre, office and scheduled commercial cleaning keep workplaces presentable for colleagues and visitors."
+                    ]
+                },
+                "faqs": [
+                    { "q": "Do you cover the whole of Bolton?", "a": "We're happy to hear from anyone with a BL postcode. Add your postcode when you join the waiting list and we'll confirm coverage before anything is booked." },
+                    { "q": "Can I arrange fortnightly cleaning in Bolton?", "a": "Yes. Regular domestic cleaning can be weekly or fortnightly, with availability and price confirmed before the first visit." },
+                    { "q": "Do you clean communal areas for Bolton landlords?", "a": "Yes. Communal area cleaning covers entrances, hallways and stairwells in residential and commercial buildings. Landlords and managing agents can join the waiting list, and we'll be in touch when bookings open." }
+                ]
+            }
+        },
+        {
+            "slug": "bury",
+            "name": "Bury",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": ["M26", "M45"],
+            "places": [
+                { "name": "Bury", "lat": 53.5933, "lng": -2.2966, "postcodes": ["BL0", "BL8", "BL9"] },
+                { "name": "Prestwich", "lat": 53.5330, "lng": -2.2840, "postcodes": ["M25"] }
+            ]
+        },
+        {
+            "slug": "oldham",
+            "name": "Oldham",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": ["M35"],
+            "places": [
+                { "name": "Oldham", "lat": 53.5409, "lng": -2.1114, "postcodes": ["OL1", "OL2", "OL3", "OL4", "OL8", "OL9"] }
+            ]
+        },
+        {
+            "slug": "rochdale",
+            "name": "Rochdale",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": ["M24"],
+            "places": [
+                { "name": "Rochdale", "lat": 53.6097, "lng": -2.1561, "postcodes": ["OL10", "OL11", "OL12", "OL15", "OL16"] }
+            ]
+        },
+        {
+            "slug": "tameside",
+            "name": "Tameside",
+            "schemaType": "AdministrativeArea",
+            "status": "pending",
+            "postcodes": ["M34", "M43"],
+            "places": [
+                { "name": "Tameside", "short": "Ashton-under-Lyne", "lat": 53.4890, "lng": -2.0950, "postcodes": ["OL5", "OL6", "OL7", "SK14", "SK15", "SK16"] }
+            ]
+        },
+        {
+            "slug": "wigan",
+            "name": "Wigan",
+            "schemaType": "City",
+            "status": "pending",
+            "postcodes": ["M29", "M46"],
+            "places": [
+                { "name": "Wigan", "lat": 53.5450, "lng": -2.6325, "postcodes": ["WN1", "WN2", "WN3", "WN4", "WN5", "WN6", "WN7"] }
+            ]
+        }
+    ],
+    "airbnb": {
+        "_readme": "What an Airbnb changeover includes. Only items with confirmed: true appear on the website.",
+        "inclusions": [
+            { "title": "Guest changeover cleaning", "text": "A full clean between one stay and the next, so the property feels fresh for every arrival.", "confirmed": true },
+            { "title": "Bedrooms and living areas", "text": "Surfaces, floors and soft furnishings prepared so rooms feel calm and ready to settle into.", "confirmed": true },
+            { "title": "Bathrooms and kitchens", "text": "The rooms guests notice first, cleaned with particular care.", "confirmed": true },
+            { "title": "Linen and bedding changes", "text": "Beds changed and made with fresh linen between stays.", "confirmed": false },
+            { "title": "Consumable replenishment", "text": "Guest essentials checked and topped up from your supplies.", "confirmed": false },
+            { "title": "Property presentation", "text": "Finishing touches that help the space look as it does in your listing.", "confirmed": true },
+            { "title": "Recurring arrangements", "text": "An ongoing arrangement for hosts with regular bookings, agreed around how your calendar usually runs.", "confirmed": true }
+        ]
+    }
+}

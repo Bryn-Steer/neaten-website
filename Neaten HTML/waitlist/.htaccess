@@ -1,0 +1,3 @@
+# The waiting list's code, settings and stored registrations are server-side only.
+# Only ../waitlist.php is public.
+Require all denied

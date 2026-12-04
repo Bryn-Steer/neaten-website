@@ -1,6 +1,6 @@
-# Neaten Assistant
+# Gleam Team Assistant
 
-The AI assistant shown in the bottom-right corner of every Neaten page.
+The AI assistant shown in the bottom-right corner of every Gleam Team page.
 
 ```
 Browser                         Your server                         Anthropic
@@ -40,7 +40,7 @@ css/neaten-assistant.css         (rate limits,      (prompt +
    ```
 
 4. **Check it works:** open the site, click the sparkle button and ask a question.
-   If the assistant can't answer, the server's PHP error log will contain a line starting `Neaten Assistant:` that explains why
+   If the assistant can't answer, the server's PHP error log will contain a line starting `Gleam Team Assistant:` that explains why
    (no key, invalid key, dependencies missing, storage not writable, etc.).
 
 ## Optional settings (environment variables)
