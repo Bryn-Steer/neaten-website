@@ -8,15 +8,15 @@
 
     <title>Join the Waiting List | Cleaning in Manchester | Gleam Team</title>
     <meta name="description" content="Gleam Team is preparing to launch professional home, workplace and Airbnb cleaning across Greater Manchester. Join the waiting list to hear first when bookings open.">
-    <link rel="canonical" href="https://neatenclean.com/waiting-list.html">
+    <link rel="canonical" href="https://neaten-website.vercel.app/waiting-list.html">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_GB">
     <meta property="og:site_name" content="Gleam Team">
     <meta property="og:title" content="Join the Waiting List | Cleaning in Manchester | Gleam Team">
     <meta property="og:description" content="Gleam Team is preparing to launch professional home, workplace and Airbnb cleaning across Greater Manchester. Join the waiting list to hear first when bookings open.">
-    <meta property="og:url" content="https://neatenclean.com/waiting-list.html">
-    <meta property="og:image" content="https://neatenclean.com/images/gleam-team-social.png">
+    <meta property="og:url" content="https://neaten-website.vercel.app/waiting-list.html">
+    <meta property="og:image" content="https://neaten-website.vercel.app/images/gleam-team-social.png">
     <meta property="og:image:alt" content="The Gleam Team logo on a soft lavender background — professional cleaning across Manchester">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -132,7 +132,7 @@
                         <div class="waitlist-result form-alert" id="waitlist-invalid" role="alert">Please check your details: we need your first name, a valid email address, a UK postcode and the service you&rsquo;re interested in.</div>
                         <div class="waitlist-result form-alert" id="waitlist-error" role="alert">Sorry, we couldn&rsquo;t add you to the waiting list just now. Please try again in a moment.</div>
 
-                        <form class="form waitlist-form" action="waitlist.php" method="post" novalidate data-waitlist-form>
+                        <form class="form waitlist-form" action="/api/waitlist" method="post" novalidate data-waitlist-form>
                             <fieldset>
                                 <legend class="sr-only">Your details</legend>
                             <div class="field">

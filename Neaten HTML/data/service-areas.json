@@ -13,7 +13,7 @@
         "previewPendingPages: true builds pending pages as noindex drafts with a review banner,",
         "      so their copy can be checked. Set to false before going live to remove them."
     ],
-    "siteUrl": "https://neatenclean.com",
+    "siteUrl": "https://neaten-website.vercel.app",
     "previewPendingPages": true,
     "labels": {
         "confirmed": "Covered",

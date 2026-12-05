@@ -1,7 +1,7 @@
 /* =========================================================
    GLEAM TEAM — ASSISTANT
    A discreet, AI-powered helper available on every page.
-   Replies come from assistant.php (the API key stays on the
+   Replies come from /api/assistant (the API key stays on the
    server). If the service is unavailable, verified answers
    and helpful links are shown instead.
    No dependencies.
@@ -14,7 +14,7 @@
     // assistant works on nested pages such as /locations/manchester/.
     var SCRIPT = document.currentScript;
     var SITE_ROOT = SCRIPT && SCRIPT.src ? new URL("../", SCRIPT.src).href : new URL("/", window.location.href).href;
-    var ENDPOINT = SITE_ROOT + "assistant.php";
+    var ENDPOINT = SITE_ROOT + "api/assistant";
     var STORAGE_KEY = "neaten-assistant";
     var MAX_CHARS = 600;
     var TIMEOUT_MS = 50000;

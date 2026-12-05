@@ -1,0 +1,17 @@
+{
+  "name": "gleam-team-website",
+  "private": true,
+  "description": "Gleam Team website: static pages plus Vercel serverless functions in api/.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:site": "node tools/build.mjs",
+    "check": "node tools/check-waitlist.mjs",
+    "dev": "node tools/dev-server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  }
+}

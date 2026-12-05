@@ -1,9 +1,5 @@
-# Gleam Team — https://neatenclean.com
+# Gleam Team — https://neaten-website.vercel.app/
 User-agent: *
-Disallow: /assistant/
-Disallow: /tools/
-Disallow: /data/
-Disallow: /waitlist/
-Disallow: /archive/
+Disallow: /api/
 
-Sitemap: https://neatenclean.com/sitemap.xml
+Sitemap: https://neaten-website.vercel.app/sitemap.xml

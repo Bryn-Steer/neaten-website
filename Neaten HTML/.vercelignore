@@ -1,0 +1,41 @@
+# Files that must never be served by the public Vercel deployment.
+# Vercel ignores .htaccess, so private material is kept out of the upload
+# entirely. The functions in api/ bundle what they need (api/_lib/*) and
+# node_modules is installed by Vercel from package-lock.json.
+
+# Source, data and tooling
+/tools
+/data
+/supabase
+/assistant
+/archive
+/documentation
+/node_modules
+*.md
+*.php
+*.sqlite*
+.env*
+.gitignore
+.htaccess
+.vscode
+.DS_Store
+**/__pycache__
+
+# Unused pages from the original theme (not linked from the Gleam Team site)
+/homepage-*.html
+/car-listing.html
+/car-single.html
+/shop.html
+/shop-product-single.html
+/gallery.html
+/gallery-carousel.html
+/gallery-slider.html
+/team.html
+/services-2.html
+/services-3.html
+/service-single.html
+/blog-single.html
+/locations.html
+/js/designesia - Copy.js
+/js/validation-booking.js
+/js/validation-contact.js

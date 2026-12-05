@@ -3,7 +3,7 @@
    Every "Join the waiting list" link points to waiting-list.html.
    With JavaScript, those links open the same form in a modal so
    visitors can join without leaving the page. Submissions go to
-   waitlist.php; success is shown only once the server confirms
+   /api/waitlist; success is shown only once the server confirms
    the registration has been stored.
    No dependencies.
    ========================================================= */
@@ -15,10 +15,10 @@
     // (e.g. /locations/manchester/) post to the right place.
     var script = document.currentScript;
     var SITE_ROOT = script && script.src ? script.src.replace(/js\/neaten-waitlist\.js(?:\?.*)?$/, "") : "";
-    var ENDPOINT = SITE_ROOT + "waitlist.php";
+    var ENDPOINT = SITE_ROOT + "api/waitlist";
     var PAGE = /\/waiting-list\.html$/;
 
-    // Keep in step with waitlist/config.php and waiting-list.html.
+    // Keep in step with api/_lib/waitlist.js and waiting-list.html.
     var SERVICES = [
         "Regular Domestic Cleaning",
         "Deep Cleaning",
