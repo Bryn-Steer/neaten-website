@@ -12,3 +12,4 @@ assistant/secrets.php
 waitlist/secrets.php
 waitlist/storage/
 assistant/vendor/
+__pycache__/
