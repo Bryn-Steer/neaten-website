@@ -1,0 +1,14 @@
+# Never commit secrets or stored personal data.
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# Legacy PHP secrets (the PHP backend has been removed)
+assistant/secrets.php
+waitlist/secrets.php
+waitlist/storage/
+assistant/vendor/

@@ -1,5 +1,5 @@
 /* =========================================================
-   NEATEN — ASSISTANT
+   GLEAM TEAM — ASSISTANT
    A little help, when you need it.
    Built on the tokens in neaten.css.
 
@@ -16,7 +16,7 @@
     --nt-edge: 24px;
     --nt-launcher: 56px;
     font-family: var(--font-body);
-    color: var(--ink);
+    color: var(--text);
 }
 
 /* 1. LAUNCHER ---------------------------------------------- */
@@ -30,11 +30,11 @@
     width: var(--nt-launcher);
     height: var(--nt-launcher);
     padding: 0;
-    border: 1px solid rgba(248, 250, 248, 0.08);
+    border: 1px solid rgba(var(--white-rgb), 0.08);
     border-radius: 50%;
-    background: var(--slate);
-    color: var(--mint);
-    box-shadow: 0 1px 2px rgba(23, 42, 45, 0.18), 0 14px 32px -14px rgba(23, 42, 45, 0.55);
+    background: var(--gradient-panel);
+    color: var(--tint);
+    box-shadow: 0 1px 2px rgba(var(--violet-950-rgb), 0.18), var(--glow);
     overflow: hidden;
     isolation: isolate;
     transition: transform 0.5s var(--ease), background-color 0.4s var(--ease), bottom 0.5s var(--ease), opacity 0.4s var(--ease), visibility 0s;
@@ -46,14 +46,14 @@
     position: absolute;
     inset: -2px auto -2px -60%;
     width: 40%;
-    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    background: linear-gradient(105deg, transparent, rgba(var(--white-rgb), 0.22), transparent);
     transform: skewX(-24deg);
     z-index: -1;
     pointer-events: none;
 }
 
 .nt-launcher:hover {
-    background: var(--slate-soft);
+    background: var(--brand-soft);
     transform: translateY(-2px);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .nt-launcher:focus-visible {
-    outline: 2px solid var(--slate);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
 
@@ -132,10 +132,10 @@ body.menu-open .nt-launcher {
     flex-direction: column;
     width: min(392px, calc(100vw - 32px));
     height: min(640px, calc(100dvh - var(--nt-launcher) - 72px));
-    border: 1px solid var(--line);
+    border: 1px solid var(--border);
     border-radius: var(--r-lg);
-    background: var(--warm-white);
-    box-shadow: 0 2px 6px rgba(23, 42, 45, 0.06), 0 32px 64px -24px rgba(23, 42, 45, 0.38);
+    background: var(--surface-page);
+    box-shadow: 0 2px 6px rgba(var(--violet-950-rgb), 0.06), 0 32px 64px -24px rgba(var(--violet-950-rgb), 0.38);
     overflow: hidden;
     transform-origin: calc(100% - 28px) calc(100% + 40px);
     opacity: 0;
@@ -156,8 +156,8 @@ body.menu-open .nt-launcher {
     align-items: center;
     gap: 12px;
     padding: 16px 14px 16px 18px;
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
 }
 
 .nt-mark {
@@ -168,8 +168,8 @@ body.menu-open .nt-launcher {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--mint);
-    color: var(--slate);
+    background: var(--tint);
+    color: var(--brand);
 }
 
 .nt-mark svg {
@@ -199,7 +199,7 @@ body.menu-open .nt-launcher {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--text-subtle);
 }
 
 .nt-panel__title p::before {
@@ -207,7 +207,7 @@ body.menu-open .nt-launcher {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--sage);
+    background: var(--accent);
 }
 
 .nt-icon-btn {
@@ -220,13 +220,13 @@ body.menu-open .nt-launcher {
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--ink-muted);
+    color: var(--text-muted);
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .nt-icon-btn:hover {
-    background: var(--mint-soft);
-    color: var(--ink);
+    background: var(--tint-soft);
+    color: var(--text);
 }
 
 .nt-icon-btn svg {
@@ -246,7 +246,7 @@ body.menu-open .nt-launcher {
     scroll-behavior: smooth;
     padding: 24px 18px 8px;
     scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-color: var(--border-strong) transparent;
 }
 
 /* 3. WELCOME & SUGGESTIONS --------------------------------- */
@@ -270,7 +270,7 @@ body.menu-open .nt-launcher {
 .nt-welcome p {
     font-size: 0.9375rem;
     line-height: 1.6;
-    color: var(--ink-muted);
+    color: var(--text-muted);
 }
 
 .nt-suggest {
@@ -290,7 +290,7 @@ body.menu-open .nt-launcher {
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--text-subtle);
 }
 
 .nt-suggest ul {
@@ -306,14 +306,14 @@ body.menu-open .nt-launcher {
     width: 100%;
     min-height: 46px;
     padding: 10px 14px 10px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--border);
     border-radius: var(--r-sm);
-    background: var(--paper);
+    background: var(--surface);
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.35;
     text-align: left;
-    color: var(--ink);
+    color: var(--text);
     transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
     animation: nt-rise 0.5s var(--ease) both;
     animation-delay: calc(var(--i, 0) * 50ms + 120ms);
@@ -323,17 +323,17 @@ body.menu-open .nt-launcher {
     flex: none;
     width: 14px;
     height: 14px;
-    color: var(--ink-faint);
+    color: var(--text-subtle);
     transition: transform 0.4s var(--ease), color 0.3s var(--ease);
 }
 
 .nt-suggest button:hover {
-    border-color: var(--line-strong);
-    background: var(--mint-soft);
+    border-color: var(--border-strong);
+    background: var(--tint-soft);
 }
 
 .nt-suggest button:hover svg {
-    color: var(--ink);
+    color: var(--text);
     transform: translateX(3px);
 }
 
@@ -355,8 +355,8 @@ body.menu-open .nt-launcher {
     justify-self: end;
     padding: 10px 16px;
     border-radius: 20px 20px 6px 20px;
-    background: var(--slate);
-    color: var(--on-dark);
+    background: var(--gradient-action);
+    color: var(--text-inverse);
     white-space: pre-wrap;
 }
 
@@ -364,7 +364,7 @@ body.menu-open .nt-launcher {
     justify-self: start;
     padding: 12px 16px;
     border-radius: 20px 20px 20px 6px;
-    background: var(--mint-soft);
+    background: var(--tint-soft);
 }
 
 .nt-msg--assistant p,
@@ -393,7 +393,7 @@ body.menu-open .nt-launcher {
     top: 0.62em;
     width: 5px;
     height: 9px;
-    background: var(--sage);
+    background: var(--accent);
     clip-path: polygon(0 32%, 100% 0, 100% 68%, 0 100%);
 }
 
@@ -406,7 +406,7 @@ body.menu-open .nt-launcher {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    text-decoration-color: var(--sage);
+    text-decoration-color: var(--accent);
     transition: text-decoration-color 0.3s var(--ease);
 }
 
@@ -415,8 +415,8 @@ body.menu-open .nt-launcher {
 }
 
 .nt-msg--notice {
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background: var(--surface);
+    border: 1px solid var(--border);
 }
 
 .nt-msg.is-restored {
@@ -431,7 +431,7 @@ body.menu-open .nt-launcher {
     justify-self: start;
     padding: 14px 16px;
     border-radius: 20px 20px 20px 6px;
-    background: var(--mint-soft);
+    background: var(--tint-soft);
     animation: nt-rise 0.35s var(--ease) both;
 }
 
@@ -439,7 +439,7 @@ body.menu-open .nt-launcher {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--sage);
+    background: var(--accent);
     animation: nt-breathe 1.4s var(--ease-in-out) infinite;
 }
 
@@ -467,8 +467,8 @@ body.menu-open .nt-launcher {
 /* 5. COMPOSER ---------------------------------------------- */
 .nt-composer {
     padding: 10px 14px 12px;
-    border-top: 1px solid var(--line);
-    background: var(--paper);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
 }
 
 .nt-field {
@@ -476,15 +476,15 @@ body.menu-open .nt-launcher {
     align-items: flex-end;
     gap: 8px;
     padding: 5px 5px 5px 16px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--border-strong);
     border-radius: 24px;
-    background: var(--warm-white);
+    background: var(--surface-page);
     transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .nt-field:focus-within {
-    border-color: var(--slate);
-    box-shadow: 0 0 0 3px rgba(141, 175, 160, 0.28);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(var(--violet-500-rgb), 0.28);
 }
 
 .nt-field textarea {
@@ -502,7 +502,7 @@ body.menu-open .nt-launcher {
 }
 
 .nt-field textarea::placeholder {
-    color: var(--ink-faint);
+    color: var(--text-subtle);
 }
 
 .nt-send {
@@ -514,8 +514,8 @@ body.menu-open .nt-launcher {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--slate);
-    color: var(--on-dark);
+    background: var(--gradient-action);
+    color: var(--text-inverse);
     transition: background-color 0.3s var(--ease), opacity 0.3s var(--ease), transform 0.4s var(--ease);
 }
 
@@ -526,7 +526,7 @@ body.menu-open .nt-launcher {
 }
 
 .nt-send:hover:not([aria-disabled="true"]) {
-    background: var(--slate-soft);
+    background: var(--brand-soft);
 }
 
 .nt-send:hover:not([aria-disabled="true"]) svg {
@@ -542,7 +542,7 @@ body.menu-open .nt-launcher {
     margin: 8px 4px 0;
     font-size: 0.75rem;
     line-height: 1.45;
-    color: var(--ink-faint);
+    color: var(--text-subtle);
     text-align: center;
 }
 

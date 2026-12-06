@@ -1,0 +1,5 @@
+# Gleam Team — https://neaten-website.vercel.app/
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://neaten-website.vercel.app/sitemap.xml

@@ -1,12 +1,12 @@
 <?php
-// Neaten Contact Form
+// Gleam Team Contact Form
 // Replace both email addresses with your real, configured addresses.
 
 header('Content-Type: text/plain; charset=UTF-8');
 
 $to = 'YOUR_INBOX@example.com';
 $from = 'YOUR_VERIFIED_SENDER@example.com';
-$subject = 'New Website Message | Neaten';
+$subject = 'New Website Message | Gleam Team';
 
 // Only process POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -39,20 +39,20 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '
     exit;
 }
 
-$email_body = "NEW WEBSITE MESSAGE - NEATEN\n";
+$email_body = "NEW WEBSITE MESSAGE - GLEAM TEAM\n";
 $email_body .= "========================================\n\n";
 $email_body .= "Name: " . $name . "\n";
 $email_body .= "Email: " . $email . "\n";
 $email_body .= "Phone: " . ($phone ?: 'Not provided') . "\n\n";
 $email_body .= "MESSAGE\n" . $message . "\n\n";
 $email_body .= "========================================\n";
-$email_body .= "Submitted via the Neaten website contact form.\n";
+$email_body .= "Submitted via the Gleam Team website contact form.\n";
 
 // Use a verified sender rather than the customer's email
 $headers = [
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
-    'From: Neaten Website <' . $from . '>',
+    'From: Gleam Team Website <' . $from . '>',
     'Reply-To: ' . $email,
     'X-Mailer: PHP/' . phpversion()
 ];

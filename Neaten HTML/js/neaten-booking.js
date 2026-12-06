@@ -1,8 +1,8 @@
 /* =========================================================
-   NEATEN | CLEANING PLAN & BOOKING
-   Suggests a starting plan, then hands the visitor to
-   Calendly (once configured) or to the enquiry form with
-   their choices carried across.
+   GLEAM TEAM | CLEANING PLAN BUILDER
+   Suggests a starting plan, then hands the visitor to the
+   waiting list with the matching service pre-selected
+   (js/neaten-waitlist.js opens it in a modal).
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -21,9 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const planFrequency = document.getElementById("neaten-plan-frequency");
     const bookingButton = document.getElementById("neaten-booking-button");
 
-    // REPLACE WITH YOUR REAL CALENDLY EVENT URL
-    const CALENDLY_URL = "https://calendly.com/YOUR-USERNAME/cleaning-booking";
-    const calendlyReady = !CALENDLY_URL.includes("YOUR-USERNAME");
 
     const plans = {
         Weekly: {
@@ -48,6 +45,36 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     };
 
+    // Short-term lets: the same three choices, framed around guest stays.
+    const stayPlans = {
+        Weekly: {
+            title: "The Guest-Ready Clean",
+            description:
+                "Changeover cleaning between guest stays, so your property is welcoming and well presented for every arrival.",
+            label: "Between guest stays",
+            frequency: "Between guest stays"
+        },
+
+        Fortnightly: {
+            title: "The Host's Routine",
+            description:
+                "A regular cleaning arrangement agreed around how your bookings usually run.",
+            label: "Regular schedule",
+            frequency: "Regular schedule"
+        },
+
+        "One-off": {
+            title: "The Listing Reset",
+            description:
+                "A one-off clean to bring a short-term let back to its best, without an ongoing commitment.",
+            label: "One-time visit",
+            frequency: "One-off"
+        }
+    };
+
+    const STAY = "Short-term let";
+    const frequencyLegend = document.getElementById("neaten-frequency-legend");
+
     function getSelectedValue(name) {
         const selected = builder.querySelector(`input[name="${name}"]:checked`);
         return selected ? selected.value : "";
@@ -61,37 +88,45 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
+    function planFor(preferences) {
+        return (preferences.property === STAY ? stayPlans : plans)[preferences.frequency];
+    }
+
     // Only suggest a service where the choice makes it unambiguous.
     function suggestedService(preferences) {
+        if (preferences.property === STAY) return "Airbnb & Short-Term Rental Cleaning";
         if (preferences.frequency === "One-off") return "";
         return preferences.property === "Home"
             ? "Regular Domestic Cleaning"
             : "Scheduled Commercial Cleaning";
     }
 
-    function enquiryUrl(preferences) {
-        const params = new URLSearchParams();
+    function waitlistUrl(preferences) {
+        // Only pre-select a service when the choices make it unambiguous.
         const service = suggestedService(preferences);
-        if (service) params.set("service", service);
-        params.set(
-            "plan",
-            [preferences.property, preferences.size, preferences.frequency].join(" · ")
-        );
-        return "appointment.html?" + params.toString();
+        return "waiting-list.html" + (service ? "?service=" + encodeURIComponent(service) : "");
     }
 
     function updatePlan() {
         const preferences = getPreferences();
-        const plan = plans[preferences.frequency];
+        const plan = planFor(preferences);
+        const stay = preferences.property === STAY;
 
         if (!plan) return;
+
+        builder.querySelectorAll("[data-label-default]").forEach(function (label) {
+            label.textContent = stay ? label.dataset.labelStay : label.dataset.labelDefault;
+        });
+        if (frequencyLegend) {
+            frequencyLegend.textContent = stay ? "What kind of cleaning?" : "How often would you like us?";
+        }
 
         planTitle.textContent = plan.title;
         planDescription.textContent = plan.description;
         planProperty.textContent = preferences.property;
         planFrequency.textContent = plan.label;
 
-        if (!calendlyReady) bookingButton.href = enquiryUrl(preferences);
+        bookingButton.href = waitlistUrl(preferences);
     }
 
     propertyInputs.forEach(function (input) {
@@ -104,31 +139,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     sizeSelect.addEventListener("change", updatePlan);
 
-    bookingButton.addEventListener("click", function (event) {
-        // Until Calendly is configured, the link goes to the enquiry form.
-        if (!calendlyReady) return;
-
-        const preferences = getPreferences();
-        bookingButton.href = CALENDLY_URL;
-
-        // If Calendly's popup library is unavailable, follow the link.
-        if (!window.Calendly || typeof window.Calendly.initPopupWidget !== "function") {
-            return;
-        }
-
-        event.preventDefault();
-
-        window.Calendly.initPopupWidget({
-            url: CALENDLY_URL,
-            prefill: {
-                customAnswers: {
-                    a1: preferences.property,
-                    a2: preferences.size,
-                    a3: preferences.frequency
-                }
-            }
-        });
-    });
 
     updatePlan();
 });
