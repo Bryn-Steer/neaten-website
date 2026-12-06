@@ -2,9 +2,10 @@
    GLEAM TEAM — WAITING LIST
    Every "Join the waiting list" link points to waiting-list.html.
    With JavaScript, those links open the same form in a modal so
-   visitors can join without leaving the page. Submissions go to
-   /api/waitlist; success is shown only once the server confirms
-   the registration has been stored.
+   visitors can join without leaving the page. Registrations are
+   sent to Web3Forms (https://web3forms.com), which emails them to
+   the Gleam Team inbox; success is shown only once Web3Forms
+   confirms it has accepted the registration.
    No dependencies.
    ========================================================= */
 
@@ -15,10 +16,25 @@
     // (e.g. /locations/manchester/) post to the right place.
     var script = document.currentScript;
     var SITE_ROOT = script && script.src ? script.src.replace(/js\/neaten-waitlist\.js(?:\?.*)?$/, "") : "";
-    var ENDPOINT = SITE_ROOT + "api/waitlist";
     var PAGE = /\/waiting-list\.html$/;
 
-    // Keep in step with api/_lib/waitlist.js and waiting-list.html.
+    // Web3Forms "Gleam Team Waiting List" form. The access key is public by
+    // design (it only allows sending to the inbox set in Web3Forms), and the
+    // form only accepts submissions from the Gleam Team domain.
+    var ENDPOINT = "https://api.web3forms.com/submit";
+    var ACCESS_KEY = "c1d5b2a0-3ad4-483c-bf08-0e789a14273f";
+    var SUBJECT = "Gleam Team — New Waiting List Registration";
+    var MIN_FILL_MS = 2500;
+
+    // The consent record included with every registration. If the wording
+    // on the site changes, change it here and bump the version.
+    var CONSENT = {
+        version: "2026-12-04",
+        waitlist: "Joined the Gleam Team waiting list to be emailed about our launch and when bookings open.",
+        marketing: "I’d also like to receive occasional news and offers from Gleam Team by email. I can unsubscribe at any time."
+    };
+
+    // Keep in step with waiting-list.html (tools/check-waitlist.mjs checks this).
     var SERVICES = [
         "Regular Domestic Cleaning",
         "Deep Cleaning",
@@ -35,10 +51,6 @@
             title: "You’re on the list!",
             text: "We’ll be in touch when Gleam Team is ready to welcome you."
         },
-        already: {
-            title: "You’re already on the list.",
-            text: "That email address is already registered, so there’s nothing more to do. We’ll be in touch when Gleam Team is ready to welcome you."
-        },
         error: "Sorry, we couldn’t add you to the waiting list just now. Please check your connection and try again in a moment.",
         rateLimited: "You’ve tried a few times in a short while. Please wait a few minutes, then try again.",
         rejected: "Sorry, we couldn’t accept that submission. Please refresh the page and try again."
@@ -47,7 +59,7 @@
     var FULL = /^([A-Z]{1,2}[0-9][A-Z0-9]?)([0-9][A-Z]{2})$/;
     var OUTWARD = /^[A-Z]{1,2}[0-9][A-Z0-9]?$/;
     var NAME = /^[\p{L}\p{M}][\p{L}\p{M}' .\-’]{0,49}$/u;
-    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var EMAIL = /^[^\s@"<>(),;:]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.[a-z]{2,63}$/i;
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -157,9 +169,32 @@
                 return;
             }
 
-            var data = new FormData(form);
-            data.set("elapsed", String(Date.now() - form.waitlistStarted));
-            data.set("source", window.location.pathname.slice(0, 160));
+            // Spam traps: the hidden box people never tick, and forms completed
+            // faster than a person could (Web3Forms also filters spam).
+            if (form.elements.botcheck.checked || Date.now() - form.waitlistStarted < MIN_FILL_MS) {
+                fail(COPY.rejected);
+                return;
+            }
+
+            var postcode = compactPostcode(form.elements.postcode.value);
+            var full = FULL.exec(postcode);
+            var marketing = form.elements.marketing.checked;
+            var now = new Date();
+            var payload = {
+                access_key: ACCESS_KEY,
+                subject: SUBJECT,
+                from_name: "Gleam Team Website",
+                botcheck: false,
+                name: form.elements.first_name.value.trim().replace(/\s+/g, " "),
+                email: form.elements.email.value.trim().toLowerCase(),
+                "Postcode": full ? full[1] + " " + full[2] : postcode,
+                "Cleaning service": form.elements.service.value,
+                "Marketing consent": marketing ? "Yes — " + CONSENT.marketing : "No",
+                "Registration timestamp": now.toISOString() + " (" + now.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "long", timeStyle: "short" }) + " UK time)",
+                "Waiting list consent": CONSENT.waitlist,
+                "Consent version": CONSENT.version,
+                "Joined from": window.location.pathname.slice(0, 160)
+            };
 
             form.setAttribute("aria-busy", "true");
             submit.disabled = true;
@@ -167,9 +202,10 @@
 
             fetch(ENDPOINT, {
                 method: "POST",
-                body: data,
-                credentials: "same-origin",
-                headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" }
+                headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                body: JSON.stringify(payload),
+                credentials: "omit",
+                referrerPolicy: "strict-origin"
             })
                 .then(function (response) {
                     return response.json().catch(function () { return {}; }).then(function (body) {
@@ -177,31 +213,17 @@
                     });
                 })
                 .then(function (result) {
-                    var status = result.body.status;
-                    if (result.http === 200 && (status === "joined" || status === "already")) {
-                        var copy = COPY[status];
-                        success.querySelector("[data-waitlist-title]").textContent = copy.title;
-                        success.querySelector("[data-waitlist-text]").textContent = copy.text;
+                    // Only a confirmed acceptance counts as joined.
+                    if (result.http === 200 && result.body.success === true) {
+                        success.querySelector("[data-waitlist-title]").textContent = COPY.joined.title;
+                        success.querySelector("[data-waitlist-text]").textContent = COPY.joined.text;
                         form.hidden = true;
                         success.hidden = false;
                         success.focus();
-                        form.dispatchEvent(new CustomEvent("waitlist:done", { bubbles: true, detail: { status: status } }));
+                        form.dispatchEvent(new CustomEvent("waitlist:done", { bubbles: true, detail: { status: "joined" } }));
                         return;
                     }
-                    if (status === "invalid" && result.body.errors) {
-                        var focusField = null;
-                        Object.keys(result.body.errors).forEach(function (name) {
-                            var field = form.elements[name];
-                            if (!field) return;
-                            showError(form, field, result.body.errors[name]);
-                            if (!focusField) focusField = field;
-                        });
-                        if (focusField) {
-                            focusField.focus();
-                            return;
-                        }
-                    }
-                    fail(status === "rate_limited" ? COPY.rateLimited : status === "rejected" ? COPY.rejected : COPY.error);
+                    fail(result.http === 429 ? COPY.rateLimited : COPY.error);
                 })
                 .catch(function () {
                     fail(COPY.error);
@@ -248,6 +270,7 @@
                     '<p class="wl-modal__lead" id="' + p + 'desc">We’re preparing to bring a fresh approach to professional cleaning across Greater Manchester. Join our waiting list to be among the first to hear when bookings become available.</p>' +
                 '</div>' +
                 '<form class="form waitlist-form" action="' + esc(ENDPOINT) + '" method="post" novalidate data-waitlist-form>' +
+                    '<input type="hidden" name="access_key" value="' + esc(ACCESS_KEY) + '">' +
                     '<fieldset><legend class="sr-only">Your details</legend>' +
                         field(p + "first_name", "first_name", "First name",
                             '<input type="text" name="first_name" id="' + p + 'first_name" autocomplete="given-name" maxlength="50" required aria-describedby="' + p + 'first_name-error">') +
@@ -262,7 +285,7 @@
                             '<span>I’d also like to receive occasional news and offers from Gleam Team by email. <span class="optional">(Optional &mdash; unsubscribe at any time.)</span></span></label>' +
                         "</div>" +
                     "</fieldset>" +
-                    '<div class="hp-field" aria-hidden="true"><label for="' + p + 'website">Leave this field empty</label><input type="text" name="website" id="' + p + 'website" tabindex="-1" autocomplete="off"></div>' +
+                    '<div class="hp-field" aria-hidden="true"><label for="' + p + 'botcheck">Leave this box unticked</label><input type="checkbox" name="botcheck" id="' + p + 'botcheck" tabindex="-1" autocomplete="off"></div>' +
                     '<div class="form__foot">' +
                         '<div class="form-alert" role="alert" tabindex="-1" hidden></div>' +
                         '<button class="btn btn--primary btn--block" type="submit"><span>Join the waiting list</span> ' + ARROW + "</button>" +

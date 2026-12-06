@@ -118,21 +118,14 @@
                             <h2>Be the first to know <em>when bookings open.</em></h2>
                         </div>
 
-                        <!-- Shown only to visitors without JavaScript, after waitlist.php redirects back. -->
+                        <!-- Shown only to visitors without JavaScript, after Web3Forms redirects back. -->
                         <div class="waitlist-result waitlist-success" id="waitlist-joined" role="status">
                             <span class="waitlist-success__mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
                             <h2 class="waitlist-success__title">You&rsquo;re on the list!</h2>
                             <p>We&rsquo;ll be in touch when Gleam Team is ready to welcome you.</p>
                         </div>
-                        <div class="waitlist-result waitlist-success" id="waitlist-already" role="status">
-                            <span class="waitlist-success__mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span>
-                            <h2 class="waitlist-success__title">You&rsquo;re already on the list.</h2>
-                            <p>That email address is already registered, so there&rsquo;s nothing more to do. We&rsquo;ll be in touch when Gleam Team is ready to welcome you.</p>
-                        </div>
-                        <div class="waitlist-result form-alert" id="waitlist-invalid" role="alert">Please check your details: we need your first name, a valid email address, a UK postcode and the service you&rsquo;re interested in.</div>
-                        <div class="waitlist-result form-alert" id="waitlist-error" role="alert">Sorry, we couldn&rsquo;t add you to the waiting list just now. Please try again in a moment.</div>
 
-                        <form class="form waitlist-form" action="/api/waitlist" method="post" novalidate data-waitlist-form>
+                        <form class="form waitlist-form" action="https://api.web3forms.com/submit" method="post" novalidate data-waitlist-form>
                             <fieldset>
                                 <legend class="sr-only">Your details</legend>
                             <div class="field">
@@ -171,10 +164,15 @@
                             </div>
                             </fieldset>
 
+                            <!-- Used when JavaScript is off; with JavaScript, js/neaten-waitlist.js sends the same details as JSON. -->
+                            <input type="hidden" name="access_key" value="c1d5b2a0-3ad4-483c-bf08-0e789a14273f">
+                            <input type="hidden" name="subject" value="Gleam Team — New Waiting List Registration">
+                            <input type="hidden" name="from_name" value="Gleam Team Website">
                             <input type="hidden" name="source" value="/waiting-list.html">
+                            <input type="hidden" name="redirect" value="https://neaten-website.vercel.app/waiting-list.html#waitlist-joined">
                             <div class="hp-field" aria-hidden="true">
-                                <label for="website">Leave this field empty</label>
-                                <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                                <label for="botcheck">Leave this box unticked</label>
+                                <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off">
                             </div>
 
                             <div class="form__foot">

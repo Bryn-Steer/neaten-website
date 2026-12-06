@@ -57,7 +57,7 @@ export function clientIp(request) {
 
 /** Keyed hash, so stored rate-limit keys can't be reversed into IP addresses. */
 export function hashKey(key) {
-    const salt = env("NEATEN_WAITLIST_SALT") ||
+    const salt = env("NEATEN_HASH_SALT") || env("NEATEN_WAITLIST_SALT") ||
         createHash("sha256").update("gleam-team:" + env("SUPABASE_SECRET_KEY", env("SUPABASE_SERVICE_ROLE_KEY"))).digest("hex");
     return createHmac("sha256", salt).update(key).digest("hex");
 }
