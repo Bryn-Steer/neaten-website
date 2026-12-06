@@ -2,7 +2,7 @@
 /* =========================================================
    GLEAM TEAM — SITE BUILD (service areas, locations, Airbnb page)
 
-   Run from the "Gleam Team HTML" folder:   node tools/build.mjs
+   Run from the gleam-team-site folder:   node tools/build.mjs
    No dependencies. Reads data/service-areas.json and:
 
    - builds /locations/ (Areas We Cover) and one page per borough
