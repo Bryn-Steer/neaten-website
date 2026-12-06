@@ -4,7 +4,7 @@
   "description": "Gleam Team website: static pages plus Vercel serverless functions in api/.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   },
   "scripts": {
     "build:site": "node tools/build.mjs",
