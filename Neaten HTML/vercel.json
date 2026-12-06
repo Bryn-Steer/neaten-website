@@ -2,11 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": false,
   "trailingSlash": false,
-  "functions": {
-    "api/assistant.js": {
-      "maxDuration": 60
-    }
-  },
   "redirects": [
     {
       "source": "/appointment.html",
