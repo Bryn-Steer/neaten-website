@@ -1,7 +1,7 @@
 # Supabase (Gleam Team project)
 
 Used only by the website assistant (`/api/assistant`) to enforce rate limits,
-so one visitor, or the site as a whole, can't run up the Anthropic bill.
+so one visitor, or the site as a whole, can't use up the free AI allowance.
 Waiting list registrations are **not** stored here; they go to Web3Forms
 (see `WAITLIST.md`).
 
