@@ -972,7 +972,7 @@ for (const [file] of ROOT_PAGES) {
     if (after !== before) { write(file, after); changed.push(file); }
 }
 
-// Private folders are not deployed at all (see .vercelignore); /api/ is the
+// Only public files are served (see tools/public-files.mjs); /api/ is the
 // only non-page path crawlers could find.
 write("robots.txt", `# Gleam Team — ${SITE}/\nUser-agent: *\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 

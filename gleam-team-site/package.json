@@ -8,7 +8,9 @@
   },
   "scripts": {
     "build:site": "node tools/build.mjs",
+    "build": "node tools/vercel-output.mjs",
     "check": "node tools/check-waitlist.mjs",
+    "check:site": "node tools/check-site.mjs",
     "dev": "node tools/dev-server.mjs"
   }
 }

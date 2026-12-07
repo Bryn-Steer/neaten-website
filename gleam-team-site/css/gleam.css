@@ -3541,7 +3541,7 @@ a.area-map__place {
     }
 }
 
-/* Results for visitors without JavaScript (waitlist.php redirects to #waitlist-…) */
+/* Results for visitors without JavaScript (Web3Forms redirects back to #waitlist-joined) */
 .waitlist-result {
     display: none;
     margin-bottom: 24px;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Local preview that behaves like the Vercel deployment, for testing:
-//   - serves static files, minus anything matched by .vercelignore
+//   - serves only the public files (tools/public-files.mjs), like dist/ on Vercel
 //   - runs api/<name>.js functions (Web Request -> Response handlers)
 //   - applies vercel.json redirects and headers
 //
@@ -14,6 +14,7 @@ import { createServer } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { publicFiles } from "./public-files.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = Number(process.env.PORT || 3000);
@@ -31,19 +32,12 @@ const TYPES = {
     ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8",
     ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
     ".avif": "image/avif", ".gif": "image/gif", ".ico": "image/x-icon", ".woff": "font/woff", ".woff2": "font/woff2",
-    ".ttf": "font/ttf", ".mp4": "video/mp4", ".webm": "video/webm",
+    ".ttf": "font/ttf",
 };
 
-// .vercelignore patterns -> regular expressions (enough for the patterns used here).
-const ignored = readFileSync(join(ROOT, ".vercelignore"), "utf8")
-    .split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
-    .map((p) => {
-        const anchored = p.startsWith("/");
-        const body = p.replace(/^\//, "").split("**/").map((part) =>
-            part.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*").replace(/\?/g, "[^/]")).join("(?:.*/)?");
-        return new RegExp((anchored ? "^" : "(?:^|/)") + body + "(?:/|$)");
-    });
-const isIgnored = (rel) => ignored.some((re) => re.test(rel));
+// Only the files the deployment serves (tools/public-files.mjs), read once at start.
+const PUBLIC = new Set(publicFiles());
+const isPublic = (rel) => PUBLIC.has(rel.split("\\").join("/"));
 
 // vercel.json "source" patterns: /path, /(group)/(.*), :param
 const toRegex = (source) => new RegExp("^" + source.replace(/:(\w+)\*?/g, "([^/]+)") + "$");
@@ -81,9 +75,9 @@ async function handleApi(req, res, pathname, body) {
 
 function serveStatic(req, res, pathname) {
     let rel = normalize(decodeURIComponent(pathname)).replace(/^\/+/, "");
-    if (rel.startsWith("..") || isIgnored(rel) || rel.startsWith("api/")) return false;
+    if (rel.startsWith("..")) return false;
     let file = join(ROOT, rel);
-    if (existsSync(file) && statSync(file).isDirectory()) {
+    if (isPublic(join(rel, "index.html")) && existsSync(file) && statSync(file).isDirectory()) {
         if (!pathname.endsWith("/")) {
             res.writeHead(308, { Location: pathname + "/" });
             res.end();
@@ -92,7 +86,7 @@ function serveStatic(req, res, pathname) {
         file = join(file, "index.html");
         rel = join(rel, "index.html");
     }
-    if (!existsSync(file) || !statSync(file).isFile() || isIgnored(rel)) return false;
+    if (!isPublic(rel) || !existsSync(file)) return false;
     res.writeHead(200, { "Content-Type": TYPES[extname(file).toLowerCase()] || "application/octet-stream", ...headersFor(pathname) });
     res.end(req.method === "HEAD" ? undefined : readFileSync(file));
     return true;

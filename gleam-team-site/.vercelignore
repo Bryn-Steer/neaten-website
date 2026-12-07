@@ -1,47 +1,16 @@
-# Files that must never be served by the public Vercel deployment.
-# Vercel ignores .htaccess, so private material is kept out of the upload
-# entirely. The functions in api/ bundle what they need (api/_lib/*) and
-# node_modules is installed by Vercel from package-lock.json.
-
-# Source, data and tooling
-/tools
-/data
+# Kept out of the Vercel upload. What the website serves is decided
+# separately: only the files listed in tools/public-files.mjs are copied into
+# dist/ (tools/vercel-output.mjs), and Vercel serves dist/ alone. The API
+# functions in api/ bundle what they need (api/_lib/*).
 /supabase
 /assistant
-/archive
-/documentation
+/data
+/images/logo
+/dist
 /node_modules
 *.md
-*.php
-*.sqlite*
+*.py
 .env*
-.gitignore
-.htaccess
 .vscode
 .DS_Store
 **/__pycache__
-
-# Unused pages from the original theme (not linked from the Gleam Team site)
-/homepage-*.html
-/car-listing.html
-/car-single.html
-/shop.html
-/shop-product-single.html
-/gallery.html
-/gallery-carousel.html
-/gallery-slider.html
-/team.html
-/services-2.html
-/services-3.html
-/service-single.html
-/blog-single.html
-/locations.html
-/js/designesia - Copy.js
-/js/validation-booking.js
-/js/validation-contact.js
-
-# Old Neaten brand artwork (only used by the unused theme pages above)
-/images/brand/neaten-*
-/images/brand/source
-/images/neaten-social.webp
-/images/background/neaten-booking-bg.png

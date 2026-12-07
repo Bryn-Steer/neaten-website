@@ -41,13 +41,15 @@ export async function rpc(fn, args, { timeoutMs = 8000 } = {}) {
             signal: AbortSignal.timeout(timeoutMs),
         });
     } catch (error) {
-        throw new StorageError(`Could not reach Supabase (${fn}): ${error.message}`);
+        throw new StorageError(`Could not reach Supabase (${fn}): ${error.name}`);
     }
 
     const text = await response.text();
     if (!response.ok) {
-        // PostgREST error bodies hold a code and message, never row data.
-        throw new StorageError(`Supabase ${fn} failed with ${response.status}: ${text.slice(0, 300)}`);
+        // Log PostgREST's error code (e.g. PGRST202, P0001) only, never the body.
+        let code = "?";
+        try { code = String(JSON.parse(text).code ?? "?").replace(/[^A-Z0-9]/gi, "").slice(0, 12) || "?"; } catch { /* unreadable */ }
+        throw new StorageError(`Supabase ${fn} failed (status ${response.status}, code ${code})`);
     }
     try {
         return JSON.parse(text);
