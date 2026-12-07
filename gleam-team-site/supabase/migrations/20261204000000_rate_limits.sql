@@ -51,7 +51,7 @@ declare
   lim        integer;
   secs       integer;
   oldest     timestamptz;
-  now_ts     timestamptz := clock_timestamp();
+  now_ts     timestamptz;
 begin
   if p_key_hash !~ '^[0-9a-f]{64}$' then
     raise exception 'invalid key hash';
@@ -62,6 +62,7 @@ begin
 
   -- Serialise concurrent hits on the same key.
   perform pg_advisory_xact_lock(hashtextextended(p_key_hash, 0));
+  now_ts := clock_timestamp();
 
   -- Keep the table small: nothing older than a day is ever needed.
   delete from private.rate_limit_hits where hit_at <= now_ts - interval '1 day';

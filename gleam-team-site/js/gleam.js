@@ -232,7 +232,7 @@
         error.classList.toggle("is-visible", Boolean(text));
     }
 
-    document.querySelectorAll("form[data-neaten-form]").forEach(function (form) {
+    document.querySelectorAll("form[data-gleam-form]").forEach(function (form) {
         var fields = form.querySelectorAll("input:not([type=hidden]):not([name=website]), select, textarea");
         var submit = form.querySelector("[type=submit]");
         var alertBox = form.querySelector(".form-alert");

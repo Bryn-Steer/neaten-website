@@ -1,7 +1,7 @@
 # Gleam Team waiting list
 
 Every "Join the waiting list" button points to `waiting-list.html`. With
-JavaScript, `js/neaten-waitlist.js` opens the same form in a modal.
+JavaScript, `js/gleam-waitlist.js` opens the same form in a modal.
 
 Both forms send the registration to **Web3Forms** (form "Gleam Team Waiting
 List" in the Web3Forms dashboard), which emails it to the Gleam Team inbox
@@ -29,12 +29,12 @@ person joined from.
 
 Recipient inbox, subject, sender name, allowed domains, spam level and data
 retention (1 year) are under the form's **Settings**. The access key in
-`js/neaten-waitlist.js` and `waiting-list.html` is public by design; it can
+`js/gleam-waitlist.js` and `waiting-list.html` is public by design; it can
 only send to the recipient set in Web3Forms.
 
 ## Changing the services or wording
 
-The service list is in `js/neaten-waitlist.js` and `waiting-list.html`.
+The service list is in `js/gleam-waitlist.js` and `waiting-list.html`.
 Run `node tools/check-waitlist.mjs` after editing. If you change the consent
-wording on the site, update `CONSENT` in `js/neaten-waitlist.js` and bump its
+wording on the site, update `CONSENT` in `js/gleam-waitlist.js` and bump its
 version.

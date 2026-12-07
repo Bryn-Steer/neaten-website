@@ -9,10 +9,10 @@
      that has a "page" block (indexed only once confirmed)
    - builds /services/airbnb-cleaning/
    - rewrites the marked regions in hand-written pages:
-       <!-- neaten:footer-areas:start --> … end    (every brand page)
-       <!-- neaten:areas-section:start --> … end   (index.html)
-       <!-- neaten:schema:start --> … end          (index.html, services.html)
-   - writes js/neaten-areas-data.js (postcode checker + map data)
+       <!-- gleam:footer-areas:start --> … end    (every brand page)
+       <!-- gleam:areas-section:start --> … end   (index.html)
+       <!-- gleam:schema:start --> … end          (index.html, services.html)
+   - writes js/gleam-areas-data.js (postcode checker + map data)
    - writes sitemap.xml
    - writes robots.txt
    - points every absolute URL in the hand-written pages
@@ -94,7 +94,7 @@ function splitLines(lines) {
 function img(key, alt, { sizes = "(min-width: 992px) 40vw, 92vw", prefix, lazy = true, priority = false } = {}) {
     const i = IMAGES[key];
     if (!i) throw new Error("Unknown image: " + key);
-    const base = prefix + "images/neaten/";
+    const base = prefix + "images/gleam/";
     const srcset = i.srcset ? ` srcset="${i.srcset.split(", ").map((s) => base + s).join(", ")}" sizes="${sizes}"` : "";
     const loading = priority ? ' fetchpriority="high"' : lazy ? ' loading="lazy" decoding="async"' : "";
     return `<img src="${base + i.src}"${srcset} width="${i.w}" height="${i.h}" alt="${esc(alt)}"${loading}>`;
@@ -332,7 +332,7 @@ function rebase(html, prefix) {
 function chrome(prefix, current) {
     const src = indexHtml();
     const top = src.slice(src.indexOf('<a class="skip-link"'), src.indexOf('<main id="main">'));
-    const bottom = src.slice(src.indexOf('<footer class="site-footer'), src.indexOf('<script src="js/neaten.js"'));
+    const bottom = src.slice(src.indexOf('<footer class="site-footer'), src.indexOf('<script src="js/gleam.js"'));
     const mark = (html) => {
         let out = rebase(html.replace(/ aria-current="page"/g, ""), prefix);
         if (current) {
@@ -353,7 +353,7 @@ function page({ path, title, description, indexed, current, main, schema, script
     const banner = draft
         ? `<div class="draft-banner" role="note"><strong>Draft for review.</strong> Coverage of ${esc(draft)} is not yet confirmed, so this page is hidden from search engines and not linked from the site. Confirm it in data/service-areas.json to publish.</div>\n    `
         : "";
-    const js = ["js/neaten.js", "js/neaten-assistant.js", "js/neaten-waitlist.js", ...scripts].map((s) => `<script src="${prefix + s}" defer></script>`).join("\n    ");
+    const js = ["js/gleam.js", "js/gleam-assistant.js", "js/gleam-waitlist.js", ...scripts].map((s) => `<script src="${prefix + s}" defer></script>`).join("\n    ");
 
     return `<!DOCTYPE html>
 <html lang="en-GB" class="no-js">
@@ -386,8 +386,8 @@ function page({ path, title, description, indexed, current, main, schema, script
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap" rel="stylesheet">
-    <link href="${prefix}css/neaten.css" rel="stylesheet">
-    <link href="${prefix}css/neaten-assistant.css" rel="stylesheet">
+    <link href="${prefix}css/gleam.css" rel="stylesheet">
+    <link href="${prefix}css/gleam-assistant.css" rel="stylesheet">
     ${jsonld(schema)}
 </head>
 <body>
@@ -595,7 +595,7 @@ ${ctaBand(prefix, `A better feeling, <em>in ${esc(b.name)}.</em>`, `Join the wai
         draft: b.published ? null : b.name,
         current: "locations/",
         main,
-        scripts: ["js/neaten-areas-data.js", "js/neaten-areas.js"],
+        scripts: ["js/gleam-areas-data.js", "js/gleam-areas.js"],
         schema: [
             { "@type": "WebPage", "@id": url + "#webpage", url, name: p.metaTitle, description: p.metaDescription, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" } },
             breadcrumb(url, [["Home", ""], ["Areas we cover", "locations/"], [b.name, b.path]]),
@@ -693,7 +693,7 @@ ${ctaBand(prefix, "Not sure if <em>we cover you?</em>", "Join the waiting list w
 
     return page({
         path, title, description, indexed: true, current: path, main,
-        scripts: ["js/neaten-areas-data.js", "js/neaten-areas.js"],
+        scripts: ["js/gleam-areas-data.js", "js/gleam-areas.js"],
         schema: [
             { "@type": "CollectionPage", "@id": url + "#webpage", url, name: title, description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" } },
             breadcrumb(url, [["Home", ""], ["Areas we cover", path]]),
@@ -855,8 +855,8 @@ ${ctaBand(prefix, "Ready for your <em>next arrival?</em>", "Join the waiting lis
 
     return page({
         path, title, description, indexed: true, current: "services.html", main,
-        scripts: ["js/neaten-areas-data.js", "js/neaten-areas.js"],
-        ogImage: "images/neaten/light-shadow-1600.webp",
+        scripts: ["js/gleam-areas-data.js", "js/gleam-areas.js"],
+        ogImage: "images/gleam/light-shadow-1600.webp",
         ogAlt: "Soft light across a pale stone surface with a folded green towel — Airbnb and short-term rental cleaning by Gleam Team",
         schema: [
             { "@type": "WebPage", "@id": url + "#webpage", url, name: title, description, inLanguage: "en-GB", isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" } },
@@ -868,7 +868,7 @@ ${ctaBand(prefix, "Ready for your <em>next arrival?</em>", "Join the waiting lis
                 serviceType: "Airbnb and short-term rental cleaning",
                 description: "Changeover cleaning between guest stays for Airbnb hosts, short-term rental operators, serviced apartment providers, holiday let owners, property management companies and landlords.",
                 url,
-                image: abs("images/neaten/light-shadow-1600.webp"),
+                image: abs("images/gleam/light-shadow-1600.webp"),
                 provider: providerRef(),
                 areaServed: areaServed(),
                 audience: { "@type": "Audience", audienceType: "Airbnb hosts, short-term rental operators, serviced apartment providers, holiday let owners, property managers and landlords" }
@@ -917,7 +917,7 @@ function areasData() {
             places: b.places.map((p) => ({ name: p.name, key: p.key, status: p.status, postcodes: p.postcodes }))
         }))
     };
-    return `/* ${GENERATED.replace(/<!--|-->/g, "").trim()} */\nwindow.NEATEN_AREAS = ${JSON.stringify(payload)};\n`;
+    return `/* ${GENERATED.replace(/<!--|-->/g, "").trim()} */\nwindow.GLEAM_AREAS = ${JSON.stringify(payload)};\n`;
 }
 
 /* Sitemap ------------------------------------------------- */
@@ -939,8 +939,8 @@ ${urls.map(([p, d]) => `    <url><loc>${abs(p)}</loc><lastmod>${d}</lastmod></ur
 
 /* Marker replacement ------------------------------------- */
 function replaceRegion(html, name, content, file) {
-    const re = new RegExp(`(<!-- neaten:${name}:start -->)[\\s\\S]*?(<!-- neaten:${name}:end -->)`);
-    if (!re.test(html)) throw new Error(`${file}: missing <!-- neaten:${name}:start/end --> markers`);
+    const re = new RegExp(`(<!-- gleam:${name}:start -->)[\\s\\S]*?(<!-- gleam:${name}:end -->)`);
+    if (!re.test(html)) throw new Error(`${file}: missing <!-- gleam:${name}:start/end --> markers`);
     return html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
 }
 
@@ -982,7 +982,7 @@ write("api/_lib/knowledge.js",
     "export const SITE_URL = " + JSON.stringify(SITE) + ";\n" +
     "export const KNOWLEDGE = " + JSON.stringify(read("assistant/knowledge.md")) + ";\n");
 
-write("js/neaten-areas-data.js", areasData());
+write("js/gleam-areas-data.js", areasData());
 write("locations/index.html", hubPage());
 write("services/airbnb-cleaning/index.html", airbnbPage());
 

@@ -39,3 +39,9 @@
 /js/designesia - Copy.js
 /js/validation-booking.js
 /js/validation-contact.js
+
+# Old Neaten brand artwork (only used by the unused theme pages above)
+/images/brand/neaten-*
+/images/brand/source
+/images/neaten-social.webp
+/images/background/neaten-booking-bg.png

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the waiting list setup:
-//   - the service options in js/neaten-waitlist.js (the modal) match
+//   - the service options in js/gleam-waitlist.js (the modal) match
 //     waiting-list.html (the page form)
 //   - both forms use the same Web3Forms access key
 //
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => readFileSync(join(root, f), "utf8");
 
-const js = read("js/neaten-waitlist.js");
+const js = read("js/gleam-waitlist.js");
 const html = read("waiting-list.html");
 
 const modal = [...((js.match(/var SERVICES = \[(.*?)\];/s) || [])[1] || "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
