@@ -113,17 +113,17 @@ Gleam Team is based in Manchester. The [Areas we cover](locations/) page has a m
 
 Covered (Gleam Team's service area once bookings open):
 - **Manchester**: Manchester City Centre (M1–M4), Didsbury (M20), Chorlton (M21); also M8–M9, M11–M15, M18–M19, M22–M23, M40. Page: [Cleaning in Manchester](locations/manchester/).
-
-Not yet confirmed (shown as "To be confirmed" on the website). Never say these are covered; say the visitor can [join the waiting list](waiting-list.html) with their postcode and Gleam Team will let them know whether it can help:
-- **Salford**: Salford (M5–M7), MediaCity and Salford Quays (M50), Eccles (M30), Swinton (M27), Worsley (M28); also M38, M44.
-- **Trafford**: Altrincham (WA14–WA15), Sale (M33), Urmston (M41); also M17, M32.
-- **Stockport**: Stockport (SK1–SK8).
-- **Bolton**: Bolton (BL1–BL7).
+- **Salford**: Salford (M5–M7), MediaCity and Salford Quays (M50), Eccles (M30), Swinton (M27), Worsley (M28); also M38, M44. Page: [Cleaning in Salford](locations/salford/).
+- **Trafford**: Altrincham (WA14–WA15), Sale (M33), Urmston (M41), Flixton, Stretford (M32); also M17. Page: [Cleaning in Trafford](locations/trafford/).
+- **Stockport**: Stockport (SK1–SK8). Page: [Cleaning in Stockport](locations/stockport/).
+- **Bolton**: Bolton (BL1–BL7). Page: [Cleaning in Bolton](locations/bolton/).
 - **Bury**: Bury (BL0, BL8–BL9), Prestwich (M25); also M26, M45.
 - **Oldham**: Oldham (OL1–OL4, OL8–OL9); also M35.
 - **Rochdale**: Rochdale (OL10–OL12, OL15–OL16); also M24.
 - **Tameside**: Tameside (OL5–OL7, SK14–SK16); also M34, M43.
 - **Wigan**: Wigan (WN1–WN7); also M29, M46.
+
+Anywhere not listed above (for example outside Greater Manchester) is not covered. Never say it is; say the visitor can [join the waiting list](waiting-list.html) with their postcode and Gleam Team will let them know whether it can help.
 
 # Airbnb changeover inclusions
 

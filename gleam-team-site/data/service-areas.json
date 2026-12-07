@@ -14,7 +14,7 @@
         "      so their copy can be checked. Set to false before going live to remove them."
     ],
     "siteUrl": "https://neaten-website.vercel.app",
-    "previewPendingPages": true,
+    "previewPendingPages": false,
     "labels": {
         "confirmed": "Covered",
         "pending": "To be confirmed"
@@ -71,7 +71,7 @@
             "slug": "salford",
             "name": "Salford",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M38", "M44"],
             "places": [
                 { "name": "Salford", "short": "Salford", "lat": 53.4875, "lng": -2.2901, "postcodes": ["M5", "M6", "M7"], "note": "Apartments and terraced homes close to the centre, from Ordsall to Pendleton and Broughton." },
@@ -113,12 +113,14 @@
             "slug": "trafford",
             "name": "Trafford",
             "schemaType": "AdministrativeArea",
-            "status": "pending",
-            "postcodes": ["M17", "M32"],
+            "status": "confirmed",
+            "postcodes": ["M17"],
             "places": [
                 { "name": "Altrincham", "lat": 53.3871, "lng": -2.3490, "postcodes": ["WA14", "WA15"], "note": "Period and modern family homes, town-centre apartments and offices near the market quarter." },
                 { "name": "Sale", "lat": 53.4250, "lng": -2.3220, "postcodes": ["M33"], "note": "Family homes, newer apartments and offices close to the Metrolink and Sale Water Park." },
-                { "name": "Urmston", "lat": 53.4487, "lng": -2.3540, "postcodes": ["M41"], "note": "Semi-detached and terraced homes and flats around the town centre and Flixton." }
+                { "name": "Urmston", "lat": 53.4487, "lng": -2.3540, "postcodes": ["M41"], "note": "Semi-detached and terraced homes and flats around the town centre and Davyhulme." },
+                { "name": "Flixton", "lat": 53.4467, "lng": -2.3836, "postcodes": [], "note": "Family homes and quieter residential streets west of Urmston, towards the Mersey (M41, shared with Urmston)." },
+                { "name": "Stretford", "lat": 53.4466, "lng": -2.3086, "postcodes": ["M32"], "note": "Terraced and semi-detached homes, flats and workplaces close to the Metrolink and Longford Park." }
             ],
             "page": {
                 "metaTitle": "Cleaning in Trafford | Sale, Altrincham & Urmston | Gleam Team",
@@ -153,7 +155,7 @@
             "slug": "stockport",
             "name": "Stockport",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": [],
             "places": [
                 { "name": "Stockport", "lat": 53.4106, "lng": -2.1575, "postcodes": ["SK1", "SK2", "SK3", "SK4", "SK5", "SK6", "SK7", "SK8"], "note": "The town centre and the residential areas around it." }
@@ -191,7 +193,7 @@
             "slug": "bolton",
             "name": "Bolton",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": [],
             "places": [
                 { "name": "Bolton", "lat": 53.5769, "lng": -2.4282, "postcodes": ["BL1", "BL2", "BL3", "BL4", "BL5", "BL6", "BL7"], "note": "The town centre, surrounding neighbourhoods and nearby towns such as Farnworth, Horwich and Westhoughton." }
@@ -229,7 +231,7 @@
             "slug": "bury",
             "name": "Bury",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M26", "M45"],
             "places": [
                 { "name": "Bury", "lat": 53.5933, "lng": -2.2966, "postcodes": ["BL0", "BL8", "BL9"] },
@@ -240,7 +242,7 @@
             "slug": "oldham",
             "name": "Oldham",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M35"],
             "places": [
                 { "name": "Oldham", "lat": 53.5409, "lng": -2.1114, "postcodes": ["OL1", "OL2", "OL3", "OL4", "OL8", "OL9"] }
@@ -250,7 +252,7 @@
             "slug": "rochdale",
             "name": "Rochdale",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M24"],
             "places": [
                 { "name": "Rochdale", "lat": 53.6097, "lng": -2.1561, "postcodes": ["OL10", "OL11", "OL12", "OL15", "OL16"] }
@@ -260,7 +262,7 @@
             "slug": "tameside",
             "name": "Tameside",
             "schemaType": "AdministrativeArea",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M34", "M43"],
             "places": [
                 { "name": "Tameside", "short": "Ashton-under-Lyne", "lat": 53.4890, "lng": -2.0950, "postcodes": ["OL5", "OL6", "OL7", "SK14", "SK15", "SK16"] }
@@ -270,7 +272,7 @@
             "slug": "wigan",
             "name": "Wigan",
             "schemaType": "City",
-            "status": "pending",
+            "status": "confirmed",
             "postcodes": ["M29", "M46"],
             "places": [
                 { "name": "Wigan", "lat": 53.5450, "lng": -2.6325, "postcodes": ["WN1", "WN2", "WN3", "WN4", "WN5", "WN6", "WN7"] }

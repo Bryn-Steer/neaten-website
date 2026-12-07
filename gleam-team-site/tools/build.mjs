@@ -209,7 +209,7 @@ function mapSvg(prefix, id) {
                                 <p class="area-map__caption" data-map-caption data-default="Based in Manchester city centre">Based in Manchester city centre</p>
                                 <ul class="area-map__legend">
                                     <li><span class="legend-dot is-confirmed" aria-hidden="true"></span>${esc(label("confirmed"))}</li>
-                                    <li><span class="legend-dot is-pending" aria-hidden="true"></span>${esc(label("pending"))} &mdash; register your interest</li>
+                                    ${boroughs.some((b) => b.places.some((p) => p.status !== "confirmed")) ? `<li><span class="legend-dot is-pending" aria-hidden="true"></span>${esc(label("pending"))} &mdash; register your interest</li>` : ""}
                                     <li class="area-map__rings-key">Rings: 5, 10 &amp; 15 miles from the city centre</li>
                                 </ul>
                             </figcaption>
@@ -229,12 +229,16 @@ function checker(prefix, id) {
 
 /* Shared fragments --------------------------------------- */
 function footerAreas(prefix) {
-    const items = published.map((b) => `<li><a href="${prefix + b.path}">${esc(b.name)}</a></li>`);
+    // Every covered place, linked to its borough's page (or its card on the Areas page).
+    const items = confirmedBoroughs.flatMap((b) => b.places.filter((p) => p.status === "confirmed").map((p) =>
+        `<li><a href="${prefix}${b.published ? b.path : `locations/#area-${b.slug}`}">${esc(p.name)}</a></li>`));
     items.push(`<li><a href="${prefix}locations/">All areas we cover</a></li>`);
-    return `<h2>Areas we cover</h2>
-                        <ul>
-                        ${items.join("\n                        ")}
-                        </ul>`;
+    return `<div class="footer-areas">
+                <h2>Areas we cover</h2>
+                <ul>
+                    ${items.join("\n                    ")}
+                </ul>
+            </div>`;
 }
 
 function homeAreasSection() {
@@ -619,7 +623,7 @@ function hubPage() {
     const path = "locations/";
     const url = abs(path);
     const cards = boroughs.map((b) => `
-                    <li class="area-card is-${b.status}" data-reveal>
+                    <li class="area-card is-${b.status}" id="area-${b.slug}" data-reveal>
                         <div class="area-card__head">
                             <h3>${esc(b.name)}</h3>
                             <span class="status is-${b.status}"><span class="legend-dot is-${b.status}" aria-hidden="true"></span>${esc(label(b.status))}</span>
@@ -640,7 +644,7 @@ function hubPage() {
                         <h1 class="split-lines">${splitLines(["Cleaning across", "Greater Manchester."])}</h1>
                     </div>
                     <div data-reveal style="--delay:.3s">
-                        <p class="lead">Gleam Team is based in Manchester and preparing to clean homes, workplaces and short-term lets across the city, growing across Greater Manchester. If your area isn&rsquo;t marked as covered yet, join the waiting list with your postcode and we&rsquo;ll let you know. We&rsquo;ll always confirm before anything is booked.</p>
+                        <p class="lead">Gleam Team is based in Manchester and preparing to clean homes, workplaces and short-term lets across all ten boroughs of Greater Manchester. Check your postcode below, and we&rsquo;ll always confirm coverage for your address before anything is booked.</p>
                     </div>
                 </div>
             </div>
@@ -668,7 +672,7 @@ function hubPage() {
                         <p class="eyebrow" data-reveal>By borough</p>
                         <h2 class="h2 split-lines" id="boroughs-title">${splitLines(["Ten boroughs,", "one standard of care."])}</h2>
                     </div>
-                    <p class="lead" data-reveal>Areas marked &ldquo;${esc(label("confirmed"))}&rdquo; are part of our regular coverage. For areas marked &ldquo;${esc(label("pending"))}&rdquo;, join the waiting list with your postcode and we&rsquo;ll let you know whether we can help.</p>
+                    <p class="lead" data-reveal>${boroughs.every((b) => b.status === "confirmed") ? "We cover every borough of Greater Manchester. Postcode districts don&rsquo;t always follow borough boundaries, so we&rsquo;ll confirm coverage for your exact address before anything is booked." : `Areas marked &ldquo;${esc(label("confirmed"))}&rdquo; are part of our regular coverage. For areas marked &ldquo;${esc(label("pending"))}&rdquo;, join the waiting list with your postcode and we&rsquo;ll let you know whether we can help.`}</p>
                 </div>
                 <ul class="area-grid">${cards}
                 </ul>
@@ -728,7 +732,7 @@ function airbnbPage() {
     ];
 
     const faqs = [
-        { q: "Do you offer Airbnb cleaning in Manchester?", html: `Yes. Airbnb and short-term rental cleaning will be available in ${confirmedBoroughs.length ? confirmedBoroughs.map((b) => esc(b.name)).join(", ").replace(/, ([^,]*)$/, " and $1") : "Manchester"}, and we&rsquo;re growing across Greater Manchester. <a class="text-link" href="${prefix}locations/">See the areas we cover</a> or add your postcode when you join the waiting list.` },
+        { q: "Do you offer Airbnb cleaning in Manchester?", html: `Yes. Airbnb and short-term rental cleaning will be available in ${confirmedBoroughs.length ? confirmedBoroughs.map((b) => esc(b.name)).join(", ").replace(/, ([^,]*)$/, " and $1") : "Manchester"}. We&rsquo;ll confirm coverage for your exact address when bookings open. <a class="text-link" href="${prefix}locations/">See the areas we cover</a> or add your postcode when you join the waiting list.` },
         { q: "Can cleaning be arranged around my bookings?", a: "Tell us how your bookings usually run, including typical check-out and check-in times and how often guests change over. We'll discuss scheduling and availability with you, and agree them before any cleaning begins." },
         { q: "Do you change linen and restock guest supplies?", a: (linen && linen.confirmed) || (supplies && supplies.confirmed)
             ? `${[linen, supplies].filter((i) => i && i.confirmed).map((i) => i.title).join(" and ")} can be included as part of a changeover. Let us know what you need when bookings open.`
@@ -880,7 +884,7 @@ ${ctaBand(prefix, "Ready for your <em>next arrival?</em>", "Join the waiting lis
 /* Assistant knowledge (assistant/knowledge.md) ------------ */
 function knowledgeAreas() {
     const describe = (b) => {
-        const places = b.places.map((p) => `${p.name} (${summarisePostcodes(p.postcodes).replace(/&ndash;/g, "–")})`).join(", ");
+        const places = b.places.map((p) => p.postcodes.length ? `${p.name} (${summarisePostcodes(p.postcodes).replace(/&ndash;/g, "–")})` : p.name).join(", ");
         const extra = (b.postcodes || []).length ? `; also ${summarisePostcodes(b.postcodes).replace(/&ndash;/g, "–")}` : "";
         const page = b.published ? ` Page: [Cleaning in ${b.name}](${b.path}).` : "";
         return `- **${b.name}**: ${places}${extra}.${page}`;
@@ -895,8 +899,8 @@ Gleam Team is based in Manchester. The [Areas we cover](locations/) page has a m
 Covered (Gleam Team's service area once bookings open):
 ${covered.map(describe).join("\n") || "- None listed yet."}
 
-Not yet confirmed (shown as "${data.labels.pending}" on the website). Never say these are covered; say the visitor can [join the waiting list](waiting-list.html) with their postcode and Gleam Team will let them know whether it can help:
-${pending.map(describe).join("\n") || "- None."}
+${pending.length ? `Not yet confirmed (shown as "${data.labels.pending}" on the website). Never say these are covered; say the visitor can [join the waiting list](waiting-list.html) with their postcode and Gleam Team will let them know whether it can help:
+${pending.map(describe).join("\n")}` : "Anywhere not listed above (for example outside Greater Manchester) is not covered. Never say it is; say the visitor can [join the waiting list](waiting-list.html) with their postcode and Gleam Team will let them know whether it can help."}
 
 # Airbnb changeover inclusions
 
@@ -956,7 +960,7 @@ for (const [file] of ROOT_PAGES) {
     let html = read(file);
     const before = html;
     html = retarget(html);
-    html = replaceRegion(html, "footer-areas", "                        " + footerAreas(""), file);
+    html = replaceRegion(html, "footer-areas", "            " + footerAreas(""), file);
     if (file === "index.html") {
         html = replaceRegion(html, "areas-section", "        " + homeAreasSection(), file);
         html = replaceRegion(html, "schema", "    " + homeSchema(), file);
