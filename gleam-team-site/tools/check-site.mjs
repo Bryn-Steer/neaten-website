@@ -7,7 +7,7 @@
 //     path; sitemap pages are indexable and their canonical matches
 //   - basic accessibility: lang, title, one h1, alt text, labelled form
 //     fields, named links and buttons, unique ids
-//   - private files (source, config, docs, data) answer 404
+//   - private files (source, config, docs, data) are not served
 //
 //   node tools/check-site.mjs http://localhost:3000
 //   node tools/check-site.mjs https://neaten-website.vercel.app
@@ -147,7 +147,8 @@ for (const css of [...cache.keys()].filter((k) => k.endsWith(".css"))) {
 
 for (const path of PRIVATE) {
     const res = await fetch(BASE + path, { redirect: "manual" });
-    if (res.status !== 404) fail(`private path ${path} answered ${res.status} (expected 404)`);
+    // 404 normally; Vercel answers 405 for /api/<function>.js and 403 for .php. Content or a redirect is a failure.
+    if (res.status < 400) fail(`private path ${path} answered ${res.status} (expected 404)`);
 }
 const robots = await get("/robots.txt");
 if (robots.status !== 200 || !robots.body.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt missing or has no sitemap line");
