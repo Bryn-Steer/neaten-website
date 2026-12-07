@@ -29,7 +29,7 @@
         },
         {
             q: "Do you cover my area?",
-            a: "We’re based in Manchester and growing across Greater Manchester. You can check your postcode on our [Areas we cover](locations/) page, or [join the waiting list](waiting-list.html) with your postcode and we’ll let you know whether we can help."
+            a: "We’re based in Manchester and cover all ten boroughs of Greater Manchester, including Salford, Trafford (Urmston, Flixton, Stretford, Sale and Altrincham), Stockport and Bolton. Check your postcode on our [Areas we cover](locations/) page, or [join the waiting list](waiting-list.html). We’ll confirm coverage for your exact address when bookings open."
         },
         {
             q: "How can I book a clean?",
