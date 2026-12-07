@@ -24,7 +24,7 @@ anything else is turned into plain text.
 |---|---|
 | `CLOUDFLARE_ACCOUNT_ID` | required for AI replies (32 hex characters) |
 | `CLOUDFLARE_API_TOKEN` | required for AI replies; a token made from the "Workers AI" template (Workers AI Read + Edit, this account only) |
-| `GLEAM_ASSISTANT_MODEL` | default `@cf/google/gemma-4-26b-a4b-it` (thinking off); the alternative is `@cf/meta/llama-3.2-11b-vision-instruct`. Anything else falls back to the default. (`llama-3.1-8b-instruct-fp8-fast` was evaluated but has been removed from Workers AI.) |
+| `GLEAM_ASSISTANT_MODEL` | default `@cf/google/gemma-4-26b-a4b-it` (thinking off); the alternative is `@cf/meta/llama-3.2-11b-vision-instruct`, which only works after someone accepts Meta's Llama 3.2 Community License for the Cloudflare account (until then every reply falls back to verified answers). Anything else falls back to the default. (`llama-3.1-8b-instruct-fp8-fast` was evaluated but has been removed from Workers AI.) |
 | `GLEAM_ASSISTANT_DAILY_LIMIT` | site-wide AI replies per rolling 24 hours, default 100 (1–1000; anything else means 100) |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `GLEAM_HASH_SALT` | rate limits (see `supabase/README.md`) |
 
@@ -38,6 +38,9 @@ anything else is turned into plain text.
 - The four suggested questions are answered in the browser from verified
   text, with no request to the server.
 - Replies are capped at 300 tokens and asked to stay under 80 words.
+- Measured on the preview (Gemma 4, thinking off): about 3,670 input and
+  40–90 output tokens per reply, roughly 35 Neurons. 100 replies a day is
+  about 3,500 Neurons, a third of the free allowance.
 - Each AI reply logs its token counts (never the conversation) in the Vercel logs.
 
 ## Protection
