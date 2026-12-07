@@ -1,5 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node tools/vercel-output.mjs",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/appointment.html",
@@ -34,11 +36,6 @@
     {
       "source": "/api/waitlist",
       "destination": "/waiting-list.html",
-      "permanent": false
-    },
-    {
-      "source": "/(package\\.json|package-lock\\.json|vercel\\.json|\\.vercelignore|\\.env.*|\\.git.*)",
-      "destination": "/",
       "permanent": false
     }
   ],
@@ -90,7 +87,7 @@
       ]
     },
     {
-      "source": "/(fonts|images|video)/(.*)",
+      "source": "/images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

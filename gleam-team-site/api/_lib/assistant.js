@@ -252,14 +252,16 @@ async function callWorkersAI(system, messages) {
         // Handled below as an unreadable response.
     }
     const errors = Array.isArray(data?.errors) ? data.errors : [];
-    // Cloudflare error entries hold a numeric code and a message, never our credentials.
-    const detail = errors.map((e) => `${e.code ?? ""} ${String(e.message ?? "").slice(0, 200)}`).join("; ");
+    // The messages are only matched here; the log gets the numeric codes alone,
+    // so nothing a visitor wrote can reach the server logs through an error.
+    const detail = errors.map((e) => String(e.message ?? "")).join("; ");
+    const codes = errors.map((e) => Number.isInteger(e.code) ? e.code : "?").join(",") || "none";
 
     if (!response.ok || !data?.success) {
         if (response.status === 429 || FREE_ALLOWANCE.test(detail)) {
-            throw new AssistantError("quota", 503, `Workers AI free allowance or rate limit reached (${response.status}): ${detail}`);
+            throw new AssistantError("quota", 503, `Workers AI free allowance or rate limit reached (status ${response.status}, codes ${codes})`);
         }
-        throw new AssistantError("unavailable", 503, `Workers AI error ${response.status}: ${detail || "unreadable response"}`);
+        throw new AssistantError("unavailable", 503, `Workers AI error (status ${response.status}, codes ${codes})`);
     }
 
     const usage = data.result?.usage || {};

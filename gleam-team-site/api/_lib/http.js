@@ -70,7 +70,12 @@ export async function readBody(request, maxBytes) {
     return buffer.byteLength > maxBytes ? null : buffer;
 }
 
+// Errors whose messages this code writes itself (statuses and codes only).
+const OWN_ERRORS = new Set(["StorageError", "AssistantError"]);
+
 export function log(scope, message, error) {
-    // Never log request bodies: they may contain personal data.
-    console.error(`[${scope}] ${message}${error ? `: ${error.name || "Error"}: ${error.message}` : ""}`);
+    // Never log request bodies or third-party error text: they may contain
+    // personal data. Other errors are logged by type only.
+    const detail = !error ? "" : OWN_ERRORS.has(error.name) ? `: ${error.name}: ${error.message}` : `: ${error.name || "Error"}`;
+    console.error(`[${scope}] ${message}${detail}`);
 }

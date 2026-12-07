@@ -7,9 +7,6 @@ node_modules/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
-# Legacy PHP secrets (the PHP backend has been removed)
-assistant/secrets.php
-waitlist/secrets.php
-waitlist/storage/
-assistant/vendor/
 __pycache__/
+# Build output (tools/vercel-output.mjs)
+dist/

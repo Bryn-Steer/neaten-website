@@ -168,7 +168,7 @@ The [Gleam Team Journal](blog.html) will share cleaning guidance. The first arti
 # Policies
 
 - The [privacy policy](privacy-policy.html) and [terms & conditions](terms-and-conditions.html) are being finalised. The privacy policy already explains how [waiting list details](privacy-policy.html#waiting-list) are used: to email people about the launch and when bookings open (and news and offers only for those who opt in). Details aren't sold or shared for anyone else's marketing, and people can unsubscribe at any time.
-- Gleam Team Assistant (this chat) is an AI assistant. Messages are sent to Gleam Team's AI provider, Cloudflare (Workers AI), to write replies; email addresses and phone numbers are removed first. Gleam Team doesn't keep chat transcripts; the conversation stays in the visitor's browser tab until it's closed. Details: [Privacy policy: Gleam Team Assistant](privacy-policy.html#assistant).
+- Gleam Team Assistant (this chat) is an AI assistant. Messages are sent to Gleam Team's AI provider, Cloudflare (Workers AI), to write replies; an automatic filter removes email addresses and phone numbers it recognises first, but it can't catch everything, so visitors shouldn't share personal details in the chat. Gleam Team doesn't keep chat transcripts; the conversation stays in the visitor's browser tab until it's closed. Details: [Privacy policy: Gleam Team Assistant](privacy-policy.html#assistant).
 
 # Not yet published (do not guess)
 
