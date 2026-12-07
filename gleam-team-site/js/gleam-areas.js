@@ -1,7 +1,7 @@
 /* =========================================================
    GLEAM TEAM — AREAS WE COVER
    Postcode checker, service area map and the coverage hint
-   on the waiting list form. Data comes from js/neaten-areas-data.js,
+   on the waiting list form. Data comes from js/gleam-areas-data.js,
    which tools/build.mjs generates from data/service-areas.json.
    No dependencies.
    ========================================================= */
@@ -9,7 +9,7 @@
 (function () {
     "use strict";
 
-    var AREAS = window.NEATEN_AREAS;
+    var AREAS = window.GLEAM_AREAS;
     if (!AREAS) return;
 
     // Outward code (district) -> { place, borough }

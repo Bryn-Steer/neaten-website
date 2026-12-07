@@ -106,7 +106,7 @@ On the homepage, the [Find your clean](index.html#book-cleaning) tool suggests a
 
 These are suggestions to start the conversation, not fixed packages or prices. The tool then opens the waiting list form, with the matching service selected where it's clear.
 
-<!-- neaten:knowledge-areas:start -->
+<!-- gleam:knowledge-areas:start -->
 # Service area
 
 Gleam Team is based in Manchester. The [Areas we cover](locations/) page has a map and a postcode checker. Postcode districts don't always follow borough boundaries, so Gleam Team will confirm coverage for the exact address when bookings open.
@@ -130,7 +130,7 @@ Not yet confirmed (shown as "To be confirmed" on the website). Never say these a
 Confirmed (can be mentioned): guest changeover cleaning; bedrooms and living areas; bathrooms and kitchens; property presentation; recurring arrangements.
 Not confirmed on the website (do not offer; say this can be discussed when bookings open): linen and bedding changes; consumable replenishment.
 
-<!-- neaten:knowledge-areas:end -->
+<!-- gleam:knowledge-areas:end -->
 
 # Bookings and the waiting list
 
@@ -168,7 +168,7 @@ The [Gleam Team Journal](blog.html) will share cleaning guidance. The first arti
 # Policies
 
 - The [privacy policy](privacy-policy.html) and [terms & conditions](terms-and-conditions.html) are being finalised. The privacy policy already explains how [waiting list details](privacy-policy.html#waiting-list) are used: to email people about the launch and when bookings open (and news and offers only for those who opt in). Details aren't sold or shared for anyone else's marketing, and people can unsubscribe at any time.
-- Gleam Team Assistant (this chat) is an AI assistant. Messages are sent to Gleam Team's AI provider, Anthropic, to write replies. Gleam Team doesn't keep chat transcripts; the conversation stays in the visitor's browser tab until it's closed. Details: [Privacy policy: Gleam Team Assistant](privacy-policy.html#assistant).
+- Gleam Team Assistant (this chat) is an AI assistant. Messages are sent to Gleam Team's AI provider, Cloudflare (Workers AI), to write replies; email addresses and phone numbers are removed first. Gleam Team doesn't keep chat transcripts; the conversation stays in the visitor's browser tab until it's closed. Details: [Privacy policy: Gleam Team Assistant](privacy-policy.html#assistant).
 
 # Not yet published (do not guess)
 

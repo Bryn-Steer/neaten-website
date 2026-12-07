@@ -10,8 +10,5 @@
     "build:site": "node tools/build.mjs",
     "check": "node tools/check-waitlist.mjs",
     "dev": "node tools/dev-server.mjs"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
   }
 }

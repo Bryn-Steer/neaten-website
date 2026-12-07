@@ -18,7 +18,7 @@ The original is in git history (commit 29065f1); from the site root:
   git -C .. show "29065f1:Neaten HTML/images/neaten/hero-living-1600.webp" > /tmp/hero-orig.webp
   python3 tools/recolour-hero.py /tmp/hero-orig.webp [preview.png]
 
-Writes images/neaten/hero-living-1600.webp and hero-living-900.webp.
+Writes images/gleam/hero-living-1600.webp and hero-living-900.webp.
 """
 import colorsys
 import sys
@@ -158,9 +158,9 @@ def main():
             nr, ng, nb = colorsys.hls_to_rgb(hue, min(nl, 0.62), min(sat, 0.6))
             dst[x, y] = mix((r, g, b), (nr, ng, nb), wgt)
 
-    out.save("images/neaten/hero-living-1600.webp", "WEBP", quality=86, method=6)
+    out.save("images/gleam/hero-living-1600.webp", "WEBP", quality=86, method=6)
     small = out.resize((900, 587), Image.LANCZOS)   # matches the original 900w file
-    small.save("images/neaten/hero-living-900.webp", "WEBP", quality=84, method=6)
+    small.save("images/gleam/hero-living-900.webp", "WEBP", quality=84, method=6)
     if len(sys.argv) > 2:          # optional lossless preview
         out.save(sys.argv[2], "PNG")
     print("wrote", out.size, small.size)

@@ -15,11 +15,14 @@ export async function hit(key, windows) {
     return Number.isInteger(wait) ? wait : 0;
 }
 
-/** Visitor limits, then the site-wide daily cap. Returns seconds to wait (0 = allowed). */
+/**
+ * Visitor limits, then the site-wide daily cap.
+ * Returns { wait, siteWide }: wait is seconds to wait (0 = allowed); siteWide
+ * is true when the site-wide cap, not the visitor's own limit, was reached.
+ */
 export async function check(scope, ip, visitorLimits, dailyLimit) {
-    let wait = await hit(`${scope}:visitor:${ip}`, visitorLimits);
-    if (wait === 0 && dailyLimit > 0) {
-        wait = await hit(`${scope}:site`, [[dailyLimit, 86400]]);
-    }
-    return wait;
+    const wait = await hit(`${scope}:visitor:${ip}`, visitorLimits);
+    if (wait > 0) return { wait, siteWide: false };
+    const siteWait = dailyLimit > 0 ? await hit(`${scope}:site`, [[dailyLimit, 86400]]) : 0;
+    return { wait: siteWait, siteWide: siteWait > 0 };
 }

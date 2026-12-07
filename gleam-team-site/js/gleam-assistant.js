@@ -2,8 +2,9 @@
    GLEAM TEAM — ASSISTANT
    A discreet, AI-powered helper available on every page.
    Replies come from /api/assistant (the API key stays on the
-   server). If the service is unavailable, verified answers
-   and helpful links are shown instead.
+   server). Suggested questions use verified answers, with no
+   AI call; if the service is unavailable, helpful links are
+   shown instead.
    No dependencies.
    ========================================================= */
 
@@ -15,11 +16,12 @@
     var SCRIPT = document.currentScript;
     var SITE_ROOT = SCRIPT && SCRIPT.src ? new URL("../", SCRIPT.src).href : new URL("/", window.location.href).href;
     var ENDPOINT = SITE_ROOT + "api/assistant";
-    var STORAGE_KEY = "neaten-assistant";
-    var MAX_CHARS = 600;
+    var STORAGE_KEY = "gleam-assistant";
+    var MAX_CHARS = 400;
     var TIMEOUT_MS = 50000;
 
-    // Verified answers, used only if the AI service can't be reached.
+    // Verified answers to the suggested questions. They're shown straight away,
+    // without calling the AI service, which saves tokens.
     var SUGGESTIONS = [
         {
             q: "What cleaning services do you offer?",
@@ -40,7 +42,7 @@
     ];
 
     var FALLBACK = "I’m having trouble answering just now. In the meantime, you can [explore our services](services.html), read the [FAQ](faq.html) or [join the waiting list](waiting-list.html).";
-    var RATE_LIMITED = "You’ve sent quite a few messages in a short time. Please try again in a minute, or read our [FAQ](faq.html) in the meantime.";
+    var RATE_LIMITED = "You’ve sent quite a few messages, so I need a short break. Please try again a little later, or read our [FAQ](faq.html) in the meantime.";
     var TOO_LONG = "That message is a little long for me. Could you shorten it to a sentence or two?";
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -278,7 +280,7 @@
             if (turns.length && turns[turns.length - 1].role === m.role) turns[turns.length - 1] = turn;
             else turns.push(turn);
         });
-        return turns.slice(-12);
+        return turns.slice(-6);
     }
 
     function request() {
@@ -287,7 +289,7 @@
 
         return fetch(ENDPOINT, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "X-Neaten-Assistant": "1" },
+            headers: { "Content-Type": "application/json", "X-Gleam-Assistant": "1" },
             body: JSON.stringify({ messages: conversation(), page: window.location.pathname }),
             credentials: "same-origin",
             signal: controller ? controller.signal : undefined
@@ -315,6 +317,14 @@
         add(visitor);
         input.value = "";
         resize();
+
+        if (verifiedAnswer) {
+            add({ role: "assistant", text: verifiedAnswer });
+            pending = false;
+            updateSend();
+            return;
+        }
+
         updateSend();
         showTyping(true);
 
@@ -323,10 +333,6 @@
                 add({ role: "assistant", text: reply });
             })
             .catch(function (error) {
-                if (verifiedAnswer) {
-                    add({ role: "assistant", text: verifiedAnswer });
-                    return;
-                }
                 // Keep the failed question out of the next request so the exchange stays valid.
                 visitor.local = true;
                 save();

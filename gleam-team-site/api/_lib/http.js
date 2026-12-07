@@ -24,11 +24,11 @@ export function env(name, fallback = "") {
 /**
  * Requests are accepted only from the site's own pages: the Origin header
  * (or, failing that, the Referer) must match this deployment's host, or one
- * of the extra origins in NEATEN_ALLOWED_ORIGINS (comma-separated, e.g. https://www.example.co.uk).
+ * of the extra origins in GLEAM_ALLOWED_ORIGINS (comma-separated, e.g. https://www.example.co.uk).
  */
 export function originAllowed(request) {
     const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").toLowerCase();
-    const configured = env("NEATEN_ALLOWED_ORIGINS")
+    const configured = env("GLEAM_ALLOWED_ORIGINS")
         .split(",")
         .map((o) => o.trim().toLowerCase().replace(/\/$/, ""))
         .filter(Boolean);
@@ -57,7 +57,7 @@ export function clientIp(request) {
 
 /** Keyed hash, so stored rate-limit keys can't be reversed into IP addresses. */
 export function hashKey(key) {
-    const salt = env("NEATEN_HASH_SALT") || env("NEATEN_WAITLIST_SALT") ||
+    const salt = env("GLEAM_HASH_SALT") ||
         createHash("sha256").update("gleam-team:" + env("SUPABASE_SECRET_KEY", env("SUPABASE_SERVICE_ROLE_KEY"))).digest("hex");
     return createHmac("sha256", salt).update(key).digest("hex");
 }

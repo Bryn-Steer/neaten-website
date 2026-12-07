@@ -2,24 +2,24 @@
    GLEAM TEAM | CLEANING PLAN BUILDER
    Suggests a starting plan, then hands the visitor to the
    waiting list with the matching service pre-selected
-   (js/neaten-waitlist.js opens it in a modal).
+   (js/gleam-waitlist.js opens it in a modal).
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
-    const builder = document.getElementById("neaten-plan-builder");
+    const builder = document.getElementById("gleam-plan-builder");
     if (!builder) return;
 
-    const propertyInputs = builder.querySelectorAll('input[name="neaten-property"]');
-    const frequencyInputs = builder.querySelectorAll('input[name="neaten-frequency"]');
-    const sizeSelect = document.getElementById("neaten-property-size");
+    const propertyInputs = builder.querySelectorAll('input[name="gleam-property"]');
+    const frequencyInputs = builder.querySelectorAll('input[name="gleam-frequency"]');
+    const sizeSelect = document.getElementById("gleam-property-size");
 
-    const planTitle = document.getElementById("neaten-plan-title");
-    const planDescription = document.getElementById("neaten-plan-description");
-    const planProperty = document.getElementById("neaten-plan-property");
-    const planFrequency = document.getElementById("neaten-plan-frequency");
-    const bookingButton = document.getElementById("neaten-booking-button");
+    const planTitle = document.getElementById("gleam-plan-title");
+    const planDescription = document.getElementById("gleam-plan-description");
+    const planProperty = document.getElementById("gleam-plan-property");
+    const planFrequency = document.getElementById("gleam-plan-frequency");
+    const bookingButton = document.getElementById("gleam-booking-button");
 
 
     const plans = {
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     const STAY = "Short-term let";
-    const frequencyLegend = document.getElementById("neaten-frequency-legend");
+    const frequencyLegend = document.getElementById("gleam-frequency-legend");
 
     function getSelectedValue(name) {
         const selected = builder.querySelector(`input[name="${name}"]:checked`);
@@ -82,9 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function getPreferences() {
         return {
-            property: getSelectedValue("neaten-property"),
+            property: getSelectedValue("gleam-property"),
             size: sizeSelect.value,
-            frequency: getSelectedValue("neaten-frequency")
+            frequency: getSelectedValue("gleam-frequency")
         };
     }
 

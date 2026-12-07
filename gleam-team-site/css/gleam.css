@@ -3339,7 +3339,7 @@ a.area-map__place {
 /* 12. WAITING LIST ------------------------------------------
    The waiting list form (waiting-list.html) and the modal that
    opens from every "Join the waiting list" link
-   (js/neaten-waitlist.js). Lavender surfaces, deep purple accents.
+   (js/gleam-waitlist.js). Lavender surfaces, deep purple accents.
    ---------------------------------------------------------- */
 .waitlist-card {
     position: relative;

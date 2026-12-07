@@ -15,7 +15,7 @@
     // Resolve paths from this script's own URL so nested pages
     // (e.g. /locations/manchester/) post to the right place.
     var script = document.currentScript;
-    var SITE_ROOT = script && script.src ? script.src.replace(/js\/neaten-waitlist\.js(?:\?.*)?$/, "") : "";
+    var SITE_ROOT = script && script.src ? script.src.replace(/js\/gleam-waitlist\.js(?:\?.*)?$/, "") : "";
     var PAGE = /\/waiting-list\.html$/;
 
     // Web3Forms "Gleam Team Waiting List" form. The access key is public by
