@@ -1,7 +1,6 @@
 /* =========================================================
    GLEAM TEAM — AREAS WE COVER
-   Postcode checker, service area map and the coverage hint
-   on the waiting list form. Data comes from js/gleam-areas-data.js,
+   Postcode checker and service area map. Data comes from js/gleam-areas-data.js,
    which tools/build.mjs generates from data/service-areas.json.
    No dependencies.
    ========================================================= */
@@ -143,22 +142,5 @@
         });
     });
 
-    /* Waiting list form hint ------------------------------ */
-    var hint = document.querySelector("[data-coverage-hint]");
-    var postcode = document.getElementById("postcode");
-    if (hint && postcode) {
-        var update = function () {
-            var r = lookup(postcode.value);
-            if (!r.valid) {
-                hint.textContent = "";
-                return;
-            }
-            if (!r.match) hint.textContent = "We’ll let you know whether we can cover " + r.code + " when bookings open.";
-            else if (r.status === "confirmed") hint.textContent = r.where + ": part of our service area. We’ll confirm your exact address when bookings open.";
-            else hint.textContent = r.where + ": we’ll let you know whether we can cover this area when bookings open.";
-        };
-        postcode.addEventListener("blur", update);
-        postcode.addEventListener("change", update);
-        update();
-    }
+    // The coverage hint on the waiting list form lives in js/gleam-waitlist.js.
 })();

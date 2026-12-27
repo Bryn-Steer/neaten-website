@@ -3,6 +3,9 @@
 //   - the service options in js/gleam-waitlist.js (the modal) match
 //     waiting-list.html (the page form)
 //   - both forms use the same Web3Forms access key
+//   - the no-JavaScript redirect goes back to the production domain
+//     (Web3Forms only accepts submissions from the domains allowed in its
+//     form settings, so a domain change must be made there too: WAITLIST.md)
 //
 //   node tools/check-waitlist.mjs
 
@@ -29,6 +32,10 @@ if (modal.length < 2 || JSON.stringify(modal) !== JSON.stringify(page)) {
 }
 if (!jsKey || jsKey !== htmlKey) problems.push(`Web3Forms access keys differ or are missing (modal: ${jsKey}, page: ${htmlKey})`);
 if (!/action="https:\/\/api\.web3forms\.com\/submit"/.test(html)) problems.push("waiting-list.html form does not post to Web3Forms");
+const PRODUCTION = "https://www.gleamteamz.com";
+const redirect = (html.match(/name="redirect" value="([^"]+)"/) || [])[1] || "";
+if (!redirect.startsWith(PRODUCTION + "/")) problems.push(`waiting-list.html redirect should go to ${PRODUCTION}, not ${redirect || "(missing)"}`);
+if (!/data-coverage-hint/.test(js) || !/data-coverage-hint/.test(html)) problems.push("postcode coverage hint missing from the modal or the page form");
 
 if (problems.length) {
     console.error(problems.join("\n"));
