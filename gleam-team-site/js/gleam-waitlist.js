@@ -5,7 +5,8 @@
    visitors can join without leaving the page. Registrations are
    sent to Web3Forms (https://web3forms.com), which emails them to
    the Gleam Team inbox; success is shown only once Web3Forms
-   confirms it has accepted the registration.
+   confirms it has accepted the registration. Any other answer
+   shows a specific message and keeps what the visitor typed.
    No dependencies.
    ========================================================= */
 
@@ -51,10 +52,24 @@
             title: "You’re on the list!",
             text: "We’ll be in touch when Gleam Team is ready to welcome you."
         },
-        error: "Sorry, we couldn’t add you to the waiting list just now. Please check your connection and try again in a moment.",
-        rateLimited: "You’ve tried a few times in a short while. Please wait a few minutes, then try again.",
+        already: {
+            title: "You’re already on the list!",
+            text: "This email address is already on our waiting list, so there’s no need to join again. We’ll be in touch when bookings open."
+        },
+        // Every failure message says the details are kept, because they are:
+        // the form is never cleared after a failed attempt.
+        connection: "We couldn’t reach our sign-up service. Please check your internet connection and try again. Your details are still filled in.",
+        unavailable: "Our waiting list sign-up is temporarily unavailable. Your details are still filled in, so please try again in a few minutes.",
+        configuration: "Sorry, our waiting list isn’t accepting sign-ups right now because of a problem on our side. We’ve kept your details here, so please try again a little later.",
+        rateLimited: "You’ve tried a few times in a short while. Please wait a few minutes, then try again. Your details are still filled in.",
         rejected: "Sorry, we couldn’t accept that submission. Please refresh the page and try again."
     };
+    var TIMEOUT_MS = 20000;
+    var JOINED_KEY = "gleam-waitlist-joined";
+
+    // Postcode areas that fall (at least partly) within Greater Manchester.
+    // A valid postcode outside these is outside the area we're launching in.
+    var GM_AREAS = /^(M|BL|OL|SK|WN|WA)$/;
 
     var FULL = /^([A-Z]{1,2}[0-9][A-Z0-9]?)([0-9][A-Z]{2})$/;
     var OUTWARD = /^[A-Z]{1,2}[0-9][A-Z0-9]?$/;
@@ -72,6 +87,135 @@
     /* Validation ------------------------------------------ */
     function compactPostcode(value) {
         return String(value || "").toUpperCase().replace(/\s+/g, "");
+    }
+
+    // "sy162ds" -> "SY16 2DS"; a district on its own ("m20") -> "M20".
+    function normalisePostcode(value) {
+        var v = compactPostcode(value);
+        var full = FULL.exec(v);
+        return full ? full[1] + " " + full[2] : v;
+    }
+
+    /* Service area ---------------------------------------- */
+    // Coverage comes from js/gleam-areas-data.js (generated from
+    // data/service-areas.json). Pages that don't include it load it on demand.
+    var districts = null;
+    var areasRequested = false;
+
+    function indexAreas() {
+        var areas = window.GLEAM_AREAS;
+        if (districts || !areas || !areas.boroughs) return;
+        districts = {};
+        areas.boroughs.forEach(function (borough) {
+            borough.postcodes.forEach(function (code) {
+                districts[code] = { where: borough.name, status: borough.status };
+            });
+            borough.places.forEach(function (place) {
+                place.postcodes.forEach(function (code) {
+                    districts[code] = {
+                        where: place.name !== borough.name ? place.name + ", " + borough.name : borough.name,
+                        status: place.status || borough.status
+                    };
+                });
+            });
+        });
+    }
+
+    function loadAreas() {
+        indexAreas();
+        if (districts || areasRequested || !SITE_ROOT) return;
+        areasRequested = true;
+        var s = document.createElement("script");
+        s.src = SITE_ROOT + "js/gleam-areas-data.js";
+        s.async = true;
+        s.onload = function () {
+            indexAreas();
+            document.querySelectorAll("form[data-waitlist-form] input[name=postcode]").forEach(updateHint);
+        };
+        document.head.appendChild(s);
+    }
+
+    // { valid, code, kind: covered | pending | gm-unlisted | outside | unknown, where }
+    function coverage(value) {
+        var v = compactPostcode(value);
+        var full = FULL.exec(v);
+        var code = full ? full[1] : (OUTWARD.test(v) ? v : null);
+        if (!code) return { valid: false };
+        indexAreas();
+        var area = code.replace(/[0-9].*$/, "");
+        var match = districts && districts[code];
+        if (match) return { valid: true, code: code, where: match.where, kind: match.status === "confirmed" ? "covered" : "pending" };
+        if (!GM_AREAS.test(area)) return { valid: true, code: code, kind: "outside" };
+        return { valid: true, code: code, kind: districts ? "gm-unlisted" : "unknown" };
+    }
+
+    function hintText(r) {
+        if (!r.valid) return "";
+        switch (r.kind) {
+            case "covered": return r.where + ": part of our service area. We’ll confirm your exact address when bookings open.";
+            case "pending": return r.where + ": we’ll let you know whether we can cover this area when bookings open.";
+            case "outside": return r.code + " is outside Greater Manchester, where we’re launching. You’re welcome to join, and we’ll let you know if we start covering your area.";
+            case "gm-unlisted": return "We’ll let you know whether we can cover " + r.code + " when bookings open.";
+            default: return "";
+        }
+    }
+
+    // The value recorded with the registration, so the team can sort sign-ups.
+    function coverageRecord(r) {
+        switch (r.kind) {
+            case "covered": return "In service area (" + r.where + ")";
+            case "pending": return "Area to be confirmed (" + r.where + ")";
+            case "outside": return "Outside Greater Manchester (" + r.code + ")";
+            case "gm-unlisted": return "Greater Manchester postcode area, district not listed (" + r.code + ")";
+            default: return "Not checked (" + r.code + ")";
+        }
+    }
+
+    function updateHint(input) {
+        var form = input.form;
+        var hint = form && form.querySelector("[data-coverage-hint]");
+        if (!hint) return;
+        hint.textContent = errorFor(input) ? "" : hintText(coverage(input.value));
+    }
+
+    /* Duplicate registrations ----------------------------- */
+    // Web3Forms keeps no list we can check against, so this device remembers
+    // (as a SHA-256 hash, not the address itself) which emails have joined,
+    // and a repeat sign-up from it is answered without sending a duplicate.
+    function emailHash(email) {
+        if (!window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve(null);
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode("gleam-waitlist:" + email)).then(function (buf) {
+            return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        }).catch(function () { return null; });
+    }
+
+    function joinedHashes() {
+        try {
+            var list = JSON.parse(localStorage.getItem(JOINED_KEY) || "[]");
+            return Array.isArray(list) ? list : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function rememberJoined(hash) {
+        if (!hash) return;
+        try {
+            var list = joinedHashes();
+            if (list.indexOf(hash) === -1) list.push(hash);
+            localStorage.setItem(JOINED_KEY, JSON.stringify(list.slice(-20)));
+        } catch (e) { /* private browsing or storage disabled: nothing to remember */ }
+    }
+
+    // Maps a Web3Forms reply (or a network failure) to the message to show.
+    function failureMessage(result) {
+        if (!result) return COPY.connection;
+        var message = String((result.body && result.body.message) || "").toLowerCase();
+        if (result.http === 429) return COPY.rateLimited;
+        if (result.http >= 500 || result.http === 0) return COPY.unavailable;
+        if (/spam|bot/.test(message)) return COPY.rejected;
+        // 400/401/403 etc.: domain restriction, access key or form settings.
+        return COPY.configuration;
     }
 
     function errorFor(field) {
@@ -138,6 +282,15 @@
         form.noValidate = true;
         form.waitlistStarted = Date.now();
 
+        var postcodeField = form.elements.postcode;
+        loadAreas();
+        postcodeField.addEventListener("blur", function () {
+            // Tidy a valid postcode into the standard format: SY162DS -> SY16 2DS.
+            if (!errorFor(postcodeField)) postcodeField.value = normalisePostcode(postcodeField.value);
+            updateHint(postcodeField);
+        });
+        postcodeField.addEventListener("change", function () { updateHint(postcodeField); });
+
         fields.forEach(function (field) {
             field.addEventListener("blur", function () {
                 if (field.value !== "" || field.getAttribute("aria-invalid") === "true") showError(form, field, errorFor(field));
@@ -176,9 +329,10 @@
                 return;
             }
 
-            var postcode = compactPostcode(form.elements.postcode.value);
-            var full = FULL.exec(postcode);
+            var postcode = normalisePostcode(form.elements.postcode.value);
+            form.elements.postcode.value = postcode;
             var marketing = form.elements.marketing.checked;
+            var email = form.elements.email.value.trim().toLowerCase();
             var now = new Date();
             var payload = {
                 access_key: ACCESS_KEY,
@@ -186,8 +340,9 @@
                 from_name: "Gleam Team Website",
                 botcheck: false,
                 name: form.elements.first_name.value.trim().replace(/\s+/g, " "),
-                email: form.elements.email.value.trim().toLowerCase(),
-                "Postcode": full ? full[1] + " " + full[2] : postcode,
+                email: email,
+                "Postcode": postcode,
+                "Service area": coverageRecord(coverage(postcode)),
                 "Cleaning service": form.elements.service.value,
                 "Marketing consent": marketing ? "Yes — " + CONSENT.marketing : "No",
                 "Registration timestamp": now.toISOString() + " (" + now.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "long", timeStyle: "short" }) + " UK time)",
@@ -196,37 +351,60 @@
                 "Joined from": window.location.pathname.slice(0, 160)
             };
 
+            function showDone(copy, status) {
+                success.querySelector("[data-waitlist-title]").textContent = copy.title;
+                success.querySelector("[data-waitlist-text]").textContent = copy.text;
+                form.hidden = true;
+                success.hidden = false;
+                success.focus();
+                form.dispatchEvent(new CustomEvent("waitlist:done", { bubbles: true, detail: { status: status } }));
+            }
+
             form.setAttribute("aria-busy", "true");
             submit.disabled = true;
             label.textContent = "Joining…";
 
-            fetch(ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                body: JSON.stringify(payload),
-                credentials: "omit",
-                referrerPolicy: "strict-origin"
-            })
-                .then(function (response) {
-                    return response.json().catch(function () { return {}; }).then(function (body) {
-                        return { http: response.status, body: body || {} };
-                    });
+            var hash = null;
+            emailHash(email)
+                .then(function (h) {
+                    hash = h;
+                    if (hash && joinedHashes().indexOf(hash) !== -1) return { duplicate: true };
+
+                    var controller = typeof AbortController === "function" ? new AbortController() : null;
+                    var timer = controller && setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+                    return fetch(ENDPOINT, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                        body: JSON.stringify(payload),
+                        credentials: "omit",
+                        referrerPolicy: "strict-origin",
+                        signal: controller ? controller.signal : undefined
+                    })
+                        .then(function (response) {
+                            return response.json().catch(function () { return {}; }).then(function (body) {
+                                return { http: response.status, body: body || {} };
+                            });
+                        })
+                        .finally(function () { if (timer) clearTimeout(timer); });
                 })
                 .then(function (result) {
-                    // Only a confirmed acceptance counts as joined.
-                    if (result.http === 200 && result.body.success === true) {
-                        success.querySelector("[data-waitlist-title]").textContent = COPY.joined.title;
-                        success.querySelector("[data-waitlist-text]").textContent = COPY.joined.text;
-                        form.hidden = true;
-                        success.hidden = false;
-                        success.focus();
-                        form.dispatchEvent(new CustomEvent("waitlist:done", { bubbles: true, detail: { status: "joined" } }));
+                    if (result.duplicate) {
+                        showDone(COPY.already, "already");
                         return;
                     }
-                    fail(result.http === 429 ? COPY.rateLimited : COPY.error);
+                    // Only a confirmed acceptance counts as joined.
+                    if (result.http === 200 && result.body.success === true) {
+                        rememberJoined(hash);
+                        showDone(COPY.joined, "joined");
+                        return;
+                    }
+                    // The provider's own reason, for whoever is debugging (no personal data).
+                    if (window.console) console.warn("Waiting list: sign-up not accepted (HTTP " + result.http + "): " + String(result.body.message || "no message"));
+                    fail(failureMessage(result));
                 })
-                .catch(function () {
-                    fail(COPY.error);
+                .catch(function (err) {
+                    if (window.console) console.warn("Waiting list: could not reach the sign-up service: " + (err && err.name));
+                    fail(COPY.connection);
                 })
                 .finally(function () {
                     form.removeAttribute("aria-busy");
@@ -242,6 +420,8 @@
         form.hidden = false;
         form.querySelector(".form-alert").hidden = true;
         form.querySelectorAll("[aria-invalid]").forEach(function (field) { showError(form, field, ""); });
+        var hint = form.querySelector("[data-coverage-hint]");
+        if (hint) hint.textContent = "";
         container.querySelector("[data-waitlist-success]").hidden = true;
         form.waitlistStarted = Date.now();
     }
@@ -251,10 +431,10 @@
     var CLOSE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
     var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 
-    function field(id, name, labelText, input, extra) {
+    function field(id, name, labelText, input, extra, after) {
         return '<div class="field' + (extra || "") + '">' +
             '<label for="' + id + '">' + labelText + "</label>" + input +
-            '<p class="field__error" id="' + id + '-error" aria-live="polite"></p></div>';
+            '<p class="field__error" id="' + id + '-error" aria-live="polite"></p>' + (after || "") + "</div>";
     }
 
     function modalHTML() {
@@ -277,7 +457,8 @@
                         field(p + "email", "email", "Email address",
                             '<input type="email" name="email" id="' + p + 'email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="' + p + 'email-error">') +
                         field(p + "postcode", "postcode", "Postcode",
-                            '<input type="text" name="postcode" id="' + p + 'postcode" placeholder="e.g. M20 2AB or M20" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" required aria-describedby="' + p + 'postcode-error">') +
+                            '<input type="text" name="postcode" id="' + p + 'postcode" placeholder="e.g. M20 2AB or M20" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" required aria-describedby="' + p + 'postcode-error ' + p + 'postcode-hint">', "",
+                            '<p class="field__hint" id="' + p + 'postcode-hint" aria-live="polite" data-coverage-hint></p>') +
                         field(p + "service", "service", "Cleaning service of interest",
                             '<select name="service" id="' + p + 'service" required aria-describedby="' + p + 'service-error">' + options + "</select>") +
                         '<div class="field field--full waitlist-consent">' +

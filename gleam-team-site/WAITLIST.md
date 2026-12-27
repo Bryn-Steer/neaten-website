@@ -11,7 +11,7 @@ stays on the page; the success message appears only once Web3Forms replies
 directly and Web3Forms redirects back to `waiting-list.html#waitlist-joined`.
 
 Each email contains the name, email address (also set as reply-to), postcode,
-cleaning service, marketing consent (with the wording agreed to), registration
+service area, cleaning service, marketing consent (with the wording agreed to), registration
 timestamp, the waiting list consent wording and version, and the page the
 person joined from.
 
@@ -19,11 +19,30 @@ person joined from.
 
 - Validation in the browser: name, email, UK postcode (full or district), service.
 - Spam: hidden `botcheck` box, minimum fill time, Web3Forms' advanced spam filter.
-- In Web3Forms, the form only accepts submissions from the site's domain
-  (Settings → Spam & Security → Restrict to Domains). Update this if the
-  domain changes.
-- No endpoint on the site stores registrations or says whether an email is
-  already registered. If someone joins twice, the inbox gets two emails.
+- In Web3Forms, the form only accepts submissions from the domains listed in
+  Settings → Spam & Security → Restrict to Domains. **Every domain the site
+  is served from must be listed** (currently `gleamteamz.com`,
+  `www.gleamteamz.com` and `neaten-website.vercel.app`). A domain that is
+  missing gets `HTTP 400 "Referer domain does not match the domain
+  configured"` and nobody can join from it. This is what broke sign-ups on
+  www.gleamteamz.com in December 2026. If the domain changes, update this
+  list, the `redirect` field in `waiting-list.html` and `PRODUCTION` in
+  `tools/check-waitlist.mjs`.
+- No endpoint on the site stores registrations. This browser remembers (as a
+  SHA-256 hash in localStorage) which emails have joined from it, and a repeat
+  sign-up is told "You're already on the list" without sending a second
+  email. Someone joining again from another device still produces a second
+  email.
+
+## What visitors see
+
+- Postcodes are tidied as they're typed: `sy162ds` becomes `SY16 2DS`.
+- Under the postcode, a hint says whether it's in the service area. A valid
+  postcode outside Greater Manchester can still join and is told so; the
+  email records it under "Service area" so the team can sort sign-ups.
+- Failures say what went wrong (connection, service temporarily down, a
+  problem on our side, too many tries) and keep everything typed. The browser
+  console logs Web3Forms' own reason, without personal data, for debugging.
 
 ## Settings that live in Web3Forms
 
